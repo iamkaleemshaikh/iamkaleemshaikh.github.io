@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YM Logistics | Global Freight & Customs Solutions</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0b1d3f',   /* Corporate Navy */
+                            blue: '#1e3a8a',   /* Interaction Blue */
+                            gold: '#d97706',   /* Action/Accent Gold */
+                            light: '#f8fafc',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a8a;
+            border-radius: 4px;
+        }
+
+        /* Hero Background Fallback */
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Video Background Overlay */
+        .video-overlay {
+            background: linear-gradient(rgba(11, 29, 63, 0.7), rgba(11, 29, 63, 0.5));
+        }
+
+        /* Reveal on Scroll Class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Smooth Anchor Offsets */
+        html {
+            scroll-padding-top: 100px;
+        }
+        
+        /* View Transitions */
+        .view-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .view-section.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Hide scrollbar for blog slider but allow functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-700 antialiased bg-white selection:bg-brand-gold selection:text-white flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-24 items-center">
+                <!-- Logo -->
+                <a href="javascript:void(0)" onclick="switchView('home')" class="flex-shrink-0 flex items-center gap-2 group cursor-pointer">
+                    <div class="relative overflow-hidden">
+                        <!-- Using the provided logo URL -->
+                        <img src="https://static.wixstatic.com/media/ef5978_487e189d666140f6b3f5fea07d2bbc37~mv2.png/v1/crop/x_134,y_434,w_1217,h_688/fill/w_980,h_554,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Untitled%20design%20(2).png" 
+                             alt="YM Logistics Logo" 
+                             class="h-16 md:h-20 w-auto object-contain transition transform group-hover:scale-105 duration-300">
+                    </div>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <button onclick="switchView('home')" class="text-brand-navy font-semibold hover:text-brand-gold transition duration-300">Home</button>
+                    <button onclick="switchView('services')" class="text-brand-navy font-semibold hover:text-brand-gold transition duration-300">Services</button>
+                    <button onclick="switchView('about')" class="text-brand-navy font-semibold hover:text-brand-gold transition duration-300">About Us</button>
+                    <!-- Updated "Get a Quote" button to switch to 'quote' view -->
+                    <button onclick="switchView('quote')" class="bg-brand-navy hover:bg-brand-blue text-white px-6 py-3 rounded-full font-bold transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <span>Get a Quote</span>
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-navy hover:text-brand-gold transition p-2">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl">
+            <div class="flex flex-col p-4 space-y-4">
+                <button onclick="switchView('home'); toggleMobileMenu()" class="text-left text-brand-navy font-semibold hover:text-brand-gold px-2">Home</button>
+                <button onclick="switchView('services'); toggleMobileMenu()" class="text-left text-brand-navy font-semibold hover:text-brand-gold px-2">Services</button>
+                <button onclick="switchView('about'); toggleMobileMenu()" class="text-left text-brand-navy font-semibold hover:text-brand-gold px-2">About Us</button>
+                <button onclick="switchView('privacy'); toggleMobileMenu()" class="text-left text-brand-navy font-semibold hover:text-brand-gold px-2">Privacy Policy</button>
+                <button onclick="switchView('terms'); toggleMobileMenu()" class="text-left text-brand-navy font-semibold hover:text-brand-gold px-2">Terms of Service</button>
+                <!-- Updated Mobile "Get a Quote" button -->
+                <button onclick="switchView('quote'); toggleMobileMenu()" class="bg-brand-gold text-white px-4 py-3 rounded-md font-bold text-center mx-2">Get a Quote</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =========================================
+          HOME VIEW 
+    ========================================== -->
+    <div id="home-view" class="view-section active flex-grow">
+        <!-- Hero Section -->
+        <header class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+    <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover">
+        <source src="shipping.mp4" type="video/mp4">
+    </video>
+            <!-- Overlay -->
+            <div class="absolute inset-0 video-overlay z-10"></div>
+
+            <!-- Content -->
+            <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white mt-20">
+                <div class="animate-fade-in-up">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm mb-6">
+                        <div class="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></div>
+                        <span class="text-sm font-bold tracking-wider uppercase text-brand-gold">Aiming Excellence</span>
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-6 tracking-tight drop-shadow-lg">
+                        Global Logistics <br/>
+                        <span class="text-brand-gold">Redefined</span>
+                    </h1>
+                    
+                    <p class="text-lg md:text-xl text-slate-200 mb-10 max-w-2xl mx-auto font-light leading-relaxed drop-shadow-md">
+                        Port-to-Port, Door-to-Door, and everything in between. We handle complex customs, heavy cargo, and swift deliveries so you can focus on growth.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                        <!-- Updated Hero Button -->
+                        <button onclick="switchView('quote')" class="w-full sm:w-auto bg-brand-gold hover:bg-orange-600 text-white px-8 py-4 rounded-full font-bold text-lg transition shadow-[0_0_20px_rgba(217,119,6,0.5)] flex items-center justify-center gap-2 group">
+                            Start Shipping
+                            <i class="ph-bold ph-paper-plane-tilt group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                        <button onclick="switchView('services')" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white px-8 py-4 rounded-full font-bold text-lg transition flex items-center justify-center gap-2">
+                            Explore Services
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- By The Numbers -->
+        <section class="py-16 relative border-b border-white/10 overflow-hidden">
+            <!-- Background Image -->
+            <img src="ware.jpg" alt="Logistics Stats Background" class="absolute inset-0 w-full h-full object-cover">
+            <!-- Dark Overlay for readability -->
+            <div class="absolute inset-0 bg-brand-navy/80"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x-0 md:divide-x divide-white/10">
+                    
+                    <!-- Stat 1 -->
+                    <div class="reveal p-4">
+                        <div class="text-4xl md:text-5xl font-extrabold text-white mb-2 flex justify-center items-center gap-1">
+                            <span class="counter" data-target="10000">0</span>+
+                        </div>
+                        <div class="text-xs md:text-sm text-brand-gold uppercase tracking-widest font-bold">Shipments Delivered</div>
+                    </div>
+
+                    <!-- Stat 2 -->
+                    <div class="reveal delay-100 p-4">
+                        <div class="text-4xl md:text-5xl font-extrabold text-white mb-2 flex justify-center items-center gap-1">
+                            <span class="counter" data-target="99">0</span>.7%
+                        </div>
+                        <div class="text-xs md:text-sm text-brand-gold uppercase tracking-widest font-bold">Satisfaction Rate</div>
+                    </div>
+
+                    <!-- Stat 3 -->
+                    <div class="reveal delay-200 p-4">
+                        <div class="text-4xl md:text-5xl font-extrabold text-white mb-2 flex justify-center items-center gap-1">
+                            <span class="counter" data-target="50">0</span>+
+                        </div>
+                        <div class="text-xs md:text-sm text-brand-gold uppercase tracking-widest font-bold">Warehousing Facilities</div>
+                    </div>
+
+                    <!-- Stat 4 -->
+                    <div class="reveal delay-300 p-4">
+                        <div class="text-4xl md:text-5xl font-extrabold text-white mb-2 flex justify-center items-center gap-1">
+                            <span class="counter" data-target="200">0</span>+
+                        </div>
+                        <div class="text-xs md:text-sm text-brand-gold uppercase tracking-widest font-bold">Global Partners</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Short About Us Summary -->
+        <section class="py-24 bg-white relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div class="reveal order-2 lg:order-1">
+                        <span class="text-brand-gold font-bold tracking-wider uppercase text-sm mb-2 block">Who We Are</span>
+                        <h2 class="text-3xl md:text-5xl font-bold text-brand-navy mb-6">Your Strategic Partner in Global Trade</h2>
+                        <p class="text-slate-600 text-lg leading-relaxed mb-6">
+                            YM Logistics is a premier organization dedicated to providing comprehensive solutions in Customs Clearing, Freight Booking, Transportation, and Warehousing. We bridge the gap between Indian markets and international trade hubs with integrity and efficiency.
+                        </p>
+                        <p class="text-slate-600 text-lg leading-relaxed mb-8">
+                            Whether it's a small parcel or heavy industrial machinery, our team of skilled professionals ensures your cargo is handled with precision, acting as strategic consultants to navigate complex regulations and optimize your costs.
+                        </p>
+                        <button onclick="switchView('about')" class="inline-flex items-center gap-2 bg-brand-navy text-white px-8 py-4 rounded-full font-bold hover:bg-brand-gold transition duration-300 shadow-lg hover:shadow-xl group">
+                            Know More About Us
+                            <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                    <div class="relative reveal delay-200 order-1 lg:order-2">
+                        <!-- Decorative background element -->
+                        <div class="absolute -top-4 -right-4 w-2/3 h-2/3 bg-brand-gold/10 rounded-full blur-3xl"></div>
+                        <div class="absolute -bottom-4 -left-4 w-2/3 h-2/3 bg-brand-blue/10 rounded-full blur-3xl"></div>
+                        
+                        <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                            <!-- Updated Image for Who We Are -->
+                            <img src="we.png" alt="YM Logistics Strategic Team Meeting" class="w-full h-full object-cover">
+                            <!-- Overlay badge -->
+                            <div class="absolute bottom-6 left-6 bg-white/95 backdrop-blur shadow-lg p-4 rounded-xl border-l-4 border-brand-gold max-w-xs hidden sm:block">
+                                <p class="text-brand-navy font-bold text-sm">"We don't just move cargo; we move businesses forward."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works / Journey Timeline (REDESIGNED) -->
+        <section class="py-24 bg-slate-50 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                
+                <!-- Updated Header with Background Image -->
+                <div class="relative rounded-2xl overflow-hidden mb-24 shadow-xl reveal">
+                    <!-- Tech/Network Background Image -->
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop" alt="Global Logistics Tracking Network" class="w-full h-64 md:h-80 object-cover">
+                    <!-- Dark Overlay -->
+                    <div class="absolute inset-0 bg-brand-navy/80 flex items-center justify-center flex-col text-center p-6">
+                        <span class="text-brand-gold font-bold tracking-wider uppercase text-sm mb-3">Process Transparency</span>
+                        <h2 class="text-3xl md:text-5xl font-bold text-white mb-4 tracking-wide">How Your Package Travels</h2>
+                        <p class="text-slate-300 max-w-2xl text-lg font-medium">From pickup to final delivery, track the journey step-by-step.</p>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <!-- Vertical Gradient Line (Desktop Center / Mobile Left) -->
+                    <div class="absolute left-8 md:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-brand-gold via-brand-blue to-green-500 -translate-x-1/2 rounded-full hidden md:block"></div>
+                    <!-- Mobile Line -->
+                    <div class="absolute left-6 top-0 bottom-0 w-1 bg-slate-200 block md:hidden"></div>
+
+                    <!-- Step 1: Order and Preparation -->
+                    <div class="relative mb-20 reveal group">
+                        <div class="flex flex-col md:flex-row items-center justify-between w-full">
+                            <!-- Left: Content -->
+                            <div class="order-2 md:order-1 md:w-5/12 text-left md:text-right pl-16 md:pl-0">
+                                <h3 class="text-2xl font-bold text-brand-navy mb-2 flex items-center justify-start md:justify-end gap-2">
+                                    Order & Preparation
+                                    <span class="text-brand-gold text-4xl font-extrabold opacity-20 hidden md:block">01</span>
+                                </h3>
+                                <p class="text-slate-600 leading-relaxed">
+                                    Your journey begins here. Once booked, we verify critical documentation (Invoice, Packing List) and arrange swift pickup. We double-check packaging and labeling to ensure safety during transit.
+                                </p>
+                            </div>
+                            
+                            <!-- Center: Dot -->
+                            <div class="order-1 md:order-2 absolute left-6 md:left-1/2 -translate-x-1/2 w-12 h-12 bg-white border-4 border-brand-gold rounded-full z-10 flex items-center justify-center shadow-lg group-hover:scale-110 transition duration-300">
+                                <i class="ph-fill ph-package text-brand-gold text-xl"></i>
+                            </div>
+
+                            <!-- Right: Image -->
+                            <div class="order-3 md:order-3 md:w-5/12 pl-16 md:pl-0 mt-6 md:mt-0">
+                                <div class="rounded-2xl overflow-hidden shadow-md border-4 border-white h-64 md:h-56 w-full transform group-hover:rotate-1 transition duration-500">
+                                    <!-- Updated Image for Order & Preparation -->
+                                    <img src="order.jpg" alt="Preparation" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Global Network Activation -->
+                    <div class="relative mb-20 reveal group">
+                        <div class="flex flex-col md:flex-row items-center justify-between w-full">
+                            <!-- Left: Image -->
+                            <div class="order-3 md:order-1 md:w-5/12 pl-16 md:pl-0 mt-6 md:mt-0">
+                                <div class="rounded-2xl overflow-hidden shadow-md border-4 border-white h-64 md:h-56 w-full transform group-hover:-rotate-1 transition duration-500">
+                                    <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=1000&auto=format&fit=crop" alt="Global Network" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                                </div>
+                            </div>
+
+                            <!-- Center: Dot -->
+                            <div class="order-1 md:order-2 absolute left-6 md:left-1/2 -translate-x-1/2 w-12 h-12 bg-white border-4 border-brand-blue rounded-full z-10 flex items-center justify-center shadow-lg group-hover:scale-110 transition duration-300">
+                                <i class="ph-fill ph-globe text-brand-blue text-xl"></i>
+                            </div>
+
+                            <!-- Right: Content -->
+                            <div class="order-2 md:order-3 md:w-5/12 pl-16 md:pl-0 text-left">
+                                <h3 class="text-2xl font-bold text-brand-navy mb-2 flex items-center gap-2">
+                                    <span class="text-brand-blue text-4xl font-extrabold opacity-20 hidden md:block">02</span>
+                                    Global Network Activation
+                                </h3>
+                                <p class="text-slate-600 leading-relaxed">
+                                    Your cargo enters our global hub. Whether LCL or FCL, we activate our premium carrier network. The optimal route (Air or Ocean) is finalized based on your specific cost and speed preferences.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Customs & Clearance -->
+                    <div class="relative mb-20 reveal group">
+                        <div class="flex flex-col md:flex-row items-center justify-between w-full">
+                            <!-- Left: Content -->
+                            <div class="order-2 md:order-1 md:w-5/12 text-left md:text-right pl-16 md:pl-0">
+                                <h3 class="text-2xl font-bold text-brand-navy mb-2 flex items-center justify-start md:justify-end gap-2">
+                                    Customs & Clearance
+                                    <span class="text-brand-gold text-4xl font-extrabold opacity-20 hidden md:block">03</span>
+                                </h3>
+                                <p class="text-slate-600 leading-relaxed">
+                                    Navigating borders with ease. Our licensed CHA file the necessary Bill of Entry or Shipping Bill. We handle duty assessments and complex regulatory inspections to prevent costly port delays.
+                                </p>
+                            </div>
+                            
+                            <!-- Center: Dot -->
+                            <div class="order-1 md:order-2 absolute left-6 md:left-1/2 -translate-x-1/2 w-12 h-12 bg-white border-4 border-brand-gold rounded-full z-10 flex items-center justify-center shadow-lg group-hover:scale-110 transition duration-300">
+                                <i class="ph-fill ph-stamp text-brand-gold text-xl"></i>
+                            </div>
+
+                            <!-- Right: Image -->
+                            <div class="order-3 md:order-3 md:w-5/12 pl-16 md:pl-0 mt-6 md:mt-0">
+                                <div class="rounded-2xl overflow-hidden shadow-md border-4 border-white h-64 md:h-56 w-full transform group-hover:rotate-1 transition duration-500">
+                                    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1000&auto=format&fit=crop" alt="Customs" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: In-Transit -->
+                    <div class="relative mb-20 reveal group">
+                        <div class="flex flex-col md:flex-row items-center justify-between w-full">
+                            <!-- Left: Image -->
+                            <div class="order-3 md:order-1 md:w-5/12 pl-16 md:pl-0 mt-6 md:mt-0">
+                                <div class="rounded-2xl overflow-hidden shadow-md border-4 border-white h-64 md:h-56 w-full transform group-hover:-rotate-1 transition duration-500">
+                                    <img src="https://images.unsplash.com/photo-1569154941061-e231b4725ef1?q=80&w=1000&auto=format&fit=crop" alt="In Transit" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                                </div>
+                            </div>
+
+                            <!-- Center: Dot -->
+                            <div class="order-1 md:order-2 absolute left-6 md:left-1/2 -translate-x-1/2 w-12 h-12 bg-white border-4 border-brand-blue rounded-full z-10 flex items-center justify-center shadow-lg group-hover:scale-110 transition duration-300">
+                                <i class="ph-fill ph-airplane-tilt text-brand-blue text-xl"></i>
+                            </div>
+
+                            <!-- Right: Content -->
+                            <div class="order-2 md:order-3 md:w-5/12 pl-16 md:pl-0 text-left">
+                                <h3 class="text-2xl font-bold text-brand-navy mb-2 flex items-center gap-2">
+                                    <span class="text-brand-blue text-4xl font-extrabold opacity-20 hidden md:block">04</span>
+                                    In-Transit
+                                </h3>
+                                <p class="text-slate-600 leading-relaxed">
+                                    On the move. Whether soaring at 30,000 feet or crossing the high seas, your shipment is tracked 24/7. You receive real-time updates via our portal, ensuring total visibility of your cargo's location.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Delivery Completed -->
+                    <div class="relative reveal group">
+                        <div class="flex flex-col md:flex-row items-center justify-between w-full">
+                            <!-- Left: Content -->
+                            <div class="order-2 md:order-1 md:w-5/12 text-left md:text-right pl-16 md:pl-0">
+                                <h3 class="text-2xl font-bold text-brand-navy mb-2 flex items-center justify-start md:justify-end gap-2">
+                                    Delivery Completed
+                                    <span class="text-green-500 text-4xl font-extrabold opacity-20 hidden md:block">05</span>
+                                </h3>
+                                <p class="text-slate-600 leading-relaxed">
+                                    The final mile. Your goods arrive, are deconsolidated, and loaded onto our last-mile delivery fleet. We ensure safe handover with digital Proof of Delivery (POD) and gather feedback.
+                                </p>
+                            </div>
+                            
+                            <!-- Center: Dot -->
+                            <div class="order-1 md:order-2 absolute left-6 md:left-1/2 -translate-x-1/2 w-12 h-12 bg-green-500 text-white rounded-full z-10 flex items-center justify-center shadow-[0_0_20px_rgba(34,197,94,0.6)] group-hover:scale-110 transition duration-300">
+                                <i class="ph-bold ph-check text-xl"></i>
+                            </div>
+
+                            <!-- Right: Image -->
+                            <div class="order-3 md:order-3 md:w-5/12 pl-16 md:pl-0 mt-6 md:mt-0">
+                                <div class="rounded-2xl overflow-hidden shadow-md border-4 border-white h-64 md:h-56 w-full transform group-hover:rotate-1 transition duration-500">
+                                    <!-- Updated Image for Delivery Completed -->
+                                    <img src="delivery.jpg" alt="Delivery Success Handover" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Grid (ALL Services) -->
+        <section class="py-24 bg-slate-50 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                
+                <!-- Modified Header Section with Background Image -->
+                <div class="relative rounded-2xl overflow-hidden mb-16 shadow-xl reveal">
+                    <!-- Image Background for the Section Header -->
+                    <img src="core.jpg">
+                    
+                    <!-- Dark Overlay for text readability -->
+                    <div class="absolute inset-0 bg-brand-navy/70 flex items-center justify-center flex-col text-center p-6">
+                        <span class="text-brand-gold font-bold tracking-wider uppercase text-sm mb-3">Our Expertise</span>
+                        <h2 class="text-3xl md:text-5xl font-bold text-white mb-4 tracking-wide">Core Logistics Services</h2>
+                        <p class="text-slate-200 max-w-2xl text-lg font-medium">From documentation to delivery, we offer a complete range of services under one roof.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    
+                    <!-- Service Card 1: Customs Clearance -->
+                    <div class="relative h-80 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer overflow-hidden group" onclick="switchView('services');">
+                        <!-- Background Image -->
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1000&auto=format&fit=crop" alt="Customs" class="absolute inset-0 w-full h-full object-cover transition duration-700 transform group-hover:scale-110">
+                        <!-- Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/70 to-brand-navy/40 transition duration-300 group-hover:from-brand-navy/90 group-hover:via-brand-navy/80"></div>
+                        
+                        <!-- Content -->
+                        <div class="relative z-10 p-8 flex flex-col h-full items-start justify-end">
+                            <div class="absolute top-8 left-8 w-14 h-14 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-xl flex items-center justify-center group-hover:bg-brand-gold group-hover:border-brand-gold transition duration-300">
+                                <i class="ph-duotone ph-stamp text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 translate-y-2 group-hover:translate-y-0 transition duration-300">Customs Clearance</h3>
+                            <p class="text-slate-300 text-sm mb-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition duration-500 delay-100">Expert handling of DEEC, EPCG, 100% EOU, and regulatory documentation.</p>
+                            <span class="text-brand-gold font-bold text-sm flex items-center gap-1 group-hover:text-white transition">Read More <i class="ph-bold ph-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 2: Freight Forwarding -->
+                    <div class="relative h-80 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer overflow-hidden group" onclick="switchView('services');">
+                        <img src="freight.jpg" alt="Freight" class="absolute inset-0 w-full h-full object-cover transition duration-700 transform group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/70 to-brand-navy/40 transition duration-300 group-hover:from-brand-navy/90 group-hover:via-brand-navy/80"></div>
+                        
+                        <div class="relative z-10 p-8 flex flex-col h-full items-start justify-end">
+                            <div class="absolute top-8 left-8 w-14 h-14 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-xl flex items-center justify-center group-hover:bg-brand-gold group-hover:border-brand-gold transition duration-300">
+                                <i class="ph-duotone ph-airplane-tilt text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 translate-y-2 group-hover:translate-y-0 transition duration-300">Freight Forwarding</h3>
+                            <p class="text-slate-300 text-sm mb-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition duration-500 delay-100">Ocean & Air Freight services leveraging a global network for seamless delivery.</p>
+                            <span class="text-brand-gold font-bold text-sm flex items-center gap-1 group-hover:text-white transition">Read More <i class="ph-bold ph-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 3: Transportation -->
+                    <div class="relative h-80 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer overflow-hidden group" onclick="switchView('services');">
+                        <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?q=80&w=1000&auto=format&fit=crop" alt="Transportation" class="absolute inset-0 w-full h-full object-cover transition duration-700 transform group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/70 to-brand-navy/40 transition duration-300 group-hover:from-brand-navy/90 group-hover:via-brand-navy/80"></div>
+                        
+                        <div class="relative z-10 p-8 flex flex-col h-full items-start justify-end">
+                            <div class="absolute top-8 left-8 w-14 h-14 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-xl flex items-center justify-center group-hover:bg-brand-gold group-hover:border-brand-gold transition duration-300">
+                                <i class="ph-duotone ph-truck text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 translate-y-2 group-hover:translate-y-0 transition duration-300">Transportation</h3>
+                            <p class="text-slate-300 text-sm mb-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition duration-500 delay-100">Cost-effective transport for inbound/outbound cargo with 24/7 tracking.</p>
+                            <span class="text-brand-gold font-bold text-sm flex items-center gap-1 group-hover:text-white transition">Read More <i class="ph-bold ph-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 4: Project Cargo -->
+                    <div class="relative h-80 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer overflow-hidden group" onclick="switchView('services');">
+                        <img src="odc.jpg" alt="Project Cargo" class="absolute inset-0 w-full h-full object-cover transition duration-700 transform group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/70 to-brand-navy/40 transition duration-300 group-hover:from-brand-navy/90 group-hover:via-brand-navy/80"></div>
+                        
+                        <div class="relative z-10 p-8 flex flex-col h-full items-start justify-end">
+                            <div class="absolute top-8 left-8 w-14 h-14 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-xl flex items-center justify-center group-hover:bg-brand-gold group-hover:border-brand-gold transition duration-300">
+                                <i class="ph-duotone ph-crane text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 translate-y-2 group-hover:translate-y-0 transition duration-300">Project Cargo Management</h3>
+                            <p class="text-slate-300 text-sm mb-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition duration-500 delay-100">Handling ODC, Heavy-Lift cargoes, and detailed route surveys for industry.</p>
+                            <span class="text-brand-gold font-bold text-sm flex items-center gap-1 group-hover:text-white transition">Read More <i class="ph-bold ph-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 5: Warehousing -->
+                    <div class="relative h-80 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer overflow-hidden group" onclick="switchView('services');">
+                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1000&auto=format&fit=crop" alt="Warehousing" class="absolute inset-0 w-full h-full object-cover transition duration-700 transform group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/70 to-brand-navy/40 transition duration-300 group-hover:from-brand-navy/90 group-hover:via-brand-navy/80"></div>
+                        
+                        <div class="relative z-10 p-8 flex flex-col h-full items-start justify-end">
+                            <div class="absolute top-8 left-8 w-14 h-14 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-xl flex items-center justify-center group-hover:bg-brand-gold group-hover:border-brand-gold transition duration-300">
+                                <i class="ph-duotone ph-warehouse text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 translate-y-2 group-hover:translate-y-0 transition duration-300">Warehousing</h3>
+                            <p class="text-slate-300 text-sm mb-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition duration-500 delay-100">Bonded & Non-Bonded, Temperature controlled storage with stock control.</p>
+                            <span class="text-brand-gold font-bold text-sm flex items-center gap-1 group-hover:text-white transition">Read More <i class="ph-bold ph-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 6: Insurance -->
+                    <div class="relative h-80 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer overflow-hidden group" onclick="switchView('services');">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1000&auto=format&fit=crop" alt="Insurance" class="absolute inset-0 w-full h-full object-cover transition duration-700 transform group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/70 to-brand-navy/40 transition duration-300 group-hover:from-brand-navy/90 group-hover:via-brand-navy/80"></div>
+                        
+                        <div class="relative z-10 p-8 flex flex-col h-full items-start justify-end">
+                            <div class="absolute top-8 left-8 w-14 h-14 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-xl flex items-center justify-center group-hover:bg-brand-gold group-hover:border-brand-gold transition duration-300">
+                                <i class="ph-duotone ph-shield-check text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 translate-y-2 group-hover:translate-y-0 transition duration-300">Insurance</h3>
+                            <p class="text-slate-300 text-sm mb-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition duration-500 delay-100">Comprehensive coverage for Cargo, Transit, Storage, and Installation risks.</p>
+                            <span class="text-brand-gold font-bold text-sm flex items-center gap-1 group-hover:text-white transition">Read More <i class="ph-bold ph-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 7: Post Clearance (Spanning columns) -->
+                    <div class="relative h-80 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer overflow-hidden group md:col-span-2 lg:col-span-3 xl:col-span-2" onclick="switchView('services');">
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=1000&auto=format&fit=crop" alt="Consultancy" class="absolute inset-0 w-full h-full object-cover transition duration-700 transform group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/70 to-brand-navy/40 transition duration-300 group-hover:from-brand-navy/90 group-hover:via-brand-navy/80"></div>
+                        
+                        <div class="relative z-10 p-8 flex flex-col h-full items-start justify-end">
+                            <div class="absolute top-8 left-8 w-14 h-14 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-xl flex items-center justify-center group-hover:bg-brand-gold group-hover:border-brand-gold transition duration-300">
+                                <i class="ph-duotone ph-file-text text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 translate-y-2 group-hover:translate-y-0 transition duration-300">Post Clearance & Consultancy</h3>
+                            <p class="text-slate-300 text-sm mb-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition duration-500 delay-100">Managing Refunds (DBK, GST), SVB Finalization, and Project Reconciliation.</p>
+                            <span class="text-brand-gold font-bold text-sm flex items-center gap-1 group-hover:text-white transition">Read More <i class="ph-bold ph-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blogs / Industry Insights (Horizontal Scroll) -->
+        <section class="py-24 bg-white relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                
+                <!-- NEW Header Banner with Background Image -->
+                <div class="relative rounded-2xl overflow-hidden mb-8 shadow-xl reveal">
+                    <!-- Image: Abstract Global/Data/Insights theme -->
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" alt="Logistics Industry Insights" class="w-full h-64 md:h-80 object-cover">
+                    
+                    <!-- Dark Overlay -->
+                    <div class="absolute inset-0 bg-brand-navy/75 flex items-center justify-center flex-col text-center p-6">
+                        <span class="text-brand-gold font-bold tracking-wider uppercase text-sm mb-3">Knowledge Hub</span>
+                        <h2 class="text-3xl md:text-5xl font-bold text-white mb-4 tracking-wide">Industry Insights</h2>
+                        <p class="text-slate-200 max-w-2xl text-lg font-medium">Expert analysis, market trends, and updates from the world of global logistics.</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Controls (Moved below banner) -->
+                <div class="flex justify-end gap-3 mb-6 reveal">
+                    <button onclick="scrollBlogs('left')" class="w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center text-brand-navy hover:bg-brand-navy hover:text-white transition hover:shadow-lg bg-white">
+                        <i class="ph-bold ph-arrow-left text-xl"></i>
+                    </button>
+                    <button onclick="scrollBlogs('right')" class="w-12 h-12 rounded-full bg-brand-navy text-white flex items-center justify-center hover:bg-brand-gold transition hover:shadow-lg">
+                        <i class="ph-bold ph-arrow-right text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Horizontal Scroll Container -->
+                <div id="blogs-container" class="flex overflow-x-auto gap-8 pb-8 snap-x snap-mandatory no-scrollbar scroll-smooth">
+                    
+                    <!-- Blog 1 -->
+                    <article class="min-w-[300px] md:min-w-[380px] snap-start group cursor-pointer" onclick="openBlog('blog1')">
+                        <div class="rounded-2xl overflow-hidden mb-4 relative h-64 border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1491472253230-a044054ca35f?q=80&w=1000&auto=format&fit=crop" alt="Supply Chain" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-brand-navy/10 group-hover:bg-brand-navy/0 transition"></div>
+                            <div class="absolute top-4 left-4 bg-brand-gold text-white text-xs font-bold px-3 py-1 rounded-full">Logistics</div>
+                        </div>
+                        <div class="space-y-2">
+                            <span class="text-slate-400 text-xs font-bold uppercase">Nov 20, 2025</span>
+                            <h3 class="text-xl font-bold text-brand-navy group-hover:text-brand-gold transition">Navigating Global Trade Trends</h3>
+                            <p class="text-slate-500 text-sm line-clamp-2">Exploring the shift towards sustainable shipping and AI-driven supply chains.</p>
+                            <span class="inline-flex items-center text-brand-blue font-bold text-sm mt-2 group-hover:translate-x-1 transition-transform">Read Article <i class="ph-bold ph-arrow-right ml-1"></i></span>
+                        </div>
+                    </article>
+
+                    <!-- Blog 2 -->
+                    <article class="min-w-[300px] md:min-w-[380px] snap-start group cursor-pointer" onclick="openBlog('blog2')">
+                        <div class="rounded-2xl overflow-hidden mb-4 relative h-64 border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1000&auto=format&fit=crop" alt="Customs" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-brand-navy/10 group-hover:bg-brand-navy/0 transition"></div>
+                            <div class="absolute top-4 left-4 bg-brand-blue text-white text-xs font-bold px-3 py-1 rounded-full">Customs</div>
+                        </div>
+                        <div class="space-y-2">
+                            <span class="text-slate-400 text-xs font-bold uppercase">Nov 15, 2025</span>
+                            <h3 class="text-xl font-bold text-brand-navy group-hover:text-brand-gold transition">Understanding New EXIM Policies</h3>
+                            <p class="text-slate-500 text-sm line-clamp-2">A detailed breakdown of the latest changes in Indian Customs regulations.</p>
+                            <span class="inline-flex items-center text-brand-blue font-bold text-sm mt-2 group-hover:translate-x-1 transition-transform">Read Article <i class="ph-bold ph-arrow-right ml-1"></i></span>
+                        </div>
+                    </article>
+
+                    <!-- Blog 3 -->
+                    <article class="min-w-[300px] md:min-w-[380px] snap-start group cursor-pointer" onclick="openBlog('blog3')">
+                        <div class="rounded-2xl overflow-hidden mb-4 relative h-64 border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?q=80&w=1000&auto=format&fit=crop" alt="Warehousing" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-brand-navy/10 group-hover:bg-brand-navy/0 transition"></div>
+                            <div class="absolute top-4 left-4 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full">Warehousing</div>
+                        </div>
+                        <div class="space-y-2">
+                            <span class="text-slate-400 text-xs font-bold uppercase">Nov 10, 2025</span>
+                            <h3 class="text-xl font-bold text-brand-navy group-hover:text-brand-gold transition">The Future of Warehousing</h3>
+                            <p class="text-slate-500 text-sm line-clamp-2">How automation is revolutionizing stock control and dispatch efficiency.</p>
+                            <span class="inline-flex items-center text-brand-blue font-bold text-sm mt-2 group-hover:translate-x-1 transition-transform">Read Article <i class="ph-bold ph-arrow-right ml-1"></i></span>
+                        </div>
+                    </article>
+
+                    <!-- Blog 4 -->
+                    <article class="min-w-[300px] md:min-w-[380px] snap-start group cursor-pointer" onclick="openBlog('blog4')">
+                        <div class="rounded-2xl overflow-hidden mb-4 relative h-64 border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1569154941061-e231b4725ef1?q=80&w=1000&auto=format&fit=crop" alt="Air Freight" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-brand-navy/10 group-hover:bg-brand-navy/0 transition"></div>
+                            <div class="absolute top-4 left-4 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full">Air Freight</div>
+                        </div>
+                        <div class="space-y-2">
+                            <span class="text-slate-400 text-xs font-bold uppercase">Nov 05, 2025</span>
+                            <h3 class="text-xl font-bold text-brand-navy group-hover:text-brand-gold transition">Air Cargo vs Ocean Freight</h3>
+                            <p class="text-slate-500 text-sm line-clamp-2">Choosing the right mode of transport for time-sensitive deliveries.</p>
+                            <span class="inline-flex items-center text-brand-blue font-bold text-sm mt-2 group-hover:translate-x-1 transition-transform">Read Article <i class="ph-bold ph-arrow-right ml-1"></i></span>
+                        </div>
+                    </article>
+
+                    <!-- Blog 5 -->
+                    <article class="min-w-[300px] md:min-w-[380px] snap-start group cursor-pointer" onclick="openBlog('blog5')">
+                        <div class="rounded-2xl overflow-hidden mb-4 relative h-64 border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1621929747188-6b4e19136354?q=80&w=1000&auto=format&fit=crop" alt="Project Cargo" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-brand-navy/10 group-hover:bg-brand-navy/0 transition"></div>
+                            <div class="absolute top-4 left-4 bg-orange-600 text-white text-xs font-bold px-3 py-1 rounded-full">Heavy Lift</div>
+                        </div>
+                        <div class="space-y-2">
+                            <span class="text-slate-400 text-xs font-bold uppercase">Oct 28, 2025</span>
+                            <h3 class="text-xl font-bold text-brand-navy group-hover:text-brand-gold transition">Managing ODC Shipments</h3>
+                            <p class="text-slate-500 text-sm line-clamp-2">Best practices for handling Over Dimensional Cargo safely and efficiently.</p>
+                            <span class="inline-flex items-center text-brand-blue font-bold text-sm mt-2 group-hover:translate-x-1 transition-transform">Read Article <i class="ph-bold ph-arrow-right ml-1"></i></span>
+                        </div>
+                    </article>
+
+                    <!-- Blog 6 -->
+                    <article class="min-w-[300px] md:min-w-[380px] snap-start group cursor-pointer" onclick="openBlog('blog6')">
+                        <div class="rounded-2xl overflow-hidden mb-4 relative h-64 border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop" alt="Insurance" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-brand-navy/10 group-hover:bg-brand-navy/0 transition"></div>
+                            <div class="absolute top-4 left-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">Insurance</div>
+                        </div>
+                        <div class="space-y-2">
+                            <span class="text-slate-400 text-xs font-bold uppercase">Oct 15, 2025</span>
+                            <h3 class="text-xl font-bold text-brand-navy group-hover:text-brand-gold transition">Why Cargo Insurance Matters</h3>
+                            <p class="text-slate-500 text-sm line-clamp-2">Protecting your business assets from unforeseen risks during transit.</p>
+                            <span class="inline-flex items-center text-brand-blue font-bold text-sm mt-2 group-hover:translate-x-1 transition-transform">Read Article <i class="ph-bold ph-arrow-right ml-1"></i></span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Section -->
+        <section class="py-24 bg-slate-50 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Header Banner with Background Image -->
+                <div class="relative rounded-2xl overflow-hidden mb-8 shadow-xl reveal">
+                    <!-- Image: Global connectivity/News theme -->
+                    <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=2070&auto=format&fit=crop" alt="Logistics News and Updates" class="w-full h-64 md:h-80 object-cover">
+                    
+                    <!-- Dark Overlay -->
+                    <div class="absolute inset-0 bg-brand-navy/75 flex items-center justify-center flex-col text-center p-6">
+                        <span class="text-brand-gold font-bold tracking-wider uppercase text-sm mb-3">Company Updates</span>
+                        <h2 class="text-3xl md:text-5xl font-bold text-white mb-4 tracking-wide">Latest News</h2>
+                        <p class="text-slate-200 max-w-2xl text-lg font-medium">Stay informed with the latest announcements, milestones, and strategic partnerships.</p>
+                    </div>
+                </div>
+
+                <!-- Controls & View Archive Row -->
+                <div class="flex justify-between items-center mb-8 reveal">
+                    <!-- Scroll Controls -->
+                    <div class="flex gap-3">
+                        <button onclick="scrollNews('left')" class="w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center text-brand-navy hover:bg-brand-navy hover:text-white transition hover:shadow-lg bg-white">
+                            <i class="ph-bold ph-arrow-left text-xl"></i>
+                        </button>
+                        <button onclick="scrollNews('right')" class="w-12 h-12 rounded-full bg-brand-navy text-white flex items-center justify-center hover:bg-brand-gold transition hover:shadow-lg">
+                            <i class="ph-bold ph-arrow-right text-xl"></i>
+                        </button>
+                    </div>
+
+                    <!-- View Archive Button -->
+                    <button class="hidden md:inline-flex items-center gap-2 text-brand-navy font-bold hover:text-brand-gold transition bg-white px-6 py-3 rounded-full shadow-sm hover:shadow-md border border-slate-100">
+                        View Archive <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Horizontal Scroll Container -->
+                <div id="news-container" class="flex overflow-x-auto gap-8 pb-8 snap-x snap-mandatory no-scrollbar scroll-smooth">
+                    
+                    <!-- News Item 1 -->
+                    <div class="min-w-[320px] md:min-w-[550px] snap-start bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex gap-6 items-start hover:shadow-lg transition">
+                        <div class="flex-shrink-0 bg-brand-light p-4 rounded-xl text-brand-navy">
+                            <span class="block text-2xl font-bold text-center">24</span>
+                            <span class="block text-xs font-bold uppercase">Nov</span>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-brand-navy mb-2 hover:text-brand-gold transition cursor-pointer" onclick="openNews('news1')">YM Logistics Expands Warehousing Network</h4>
+                            <p class="text-slate-500 text-sm mb-3 line-clamp-2">We are proud to announce the opening of two new bonded warehouse facilities in Navi Mumbai to serve our growing client base.</p>
+                            <button onclick="openNews('news1')" class="text-xs font-bold text-brand-blue uppercase tracking-wider hover:underline">Read Full Story</button>
+                        </div>
+                    </div>
+
+                    <!-- News Item 2 -->
+                    <div class="min-w-[320px] md:min-w-[550px] snap-start bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex gap-6 items-start hover:shadow-lg transition">
+                        <div class="flex-shrink-0 bg-brand-light p-4 rounded-xl text-brand-navy">
+                            <span class="block text-2xl font-bold text-center">05</span>
+                            <span class="block text-xs font-bold uppercase">Oct</span>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-brand-navy mb-2 hover:text-brand-gold transition cursor-pointer" onclick="openNews('news2')">New Partnership for ODC Cargo</h4>
+                            <p class="text-slate-500 text-sm mb-3 line-clamp-2">Strategic alliance formed to enhance heavy-lift capabilities for infrastructure projects across India.</p>
+                            <button onclick="openNews('news2')" class="text-xs font-bold text-brand-blue uppercase tracking-wider hover:underline">Read Full Story</button>
+                        </div>
+                    </div>
+
+                    <!-- News Item 3 -->
+                    <div class="min-w-[320px] md:min-w-[550px] snap-start bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex gap-6 items-start hover:shadow-lg transition">
+                        <div class="flex-shrink-0 bg-brand-light p-4 rounded-xl text-brand-navy">
+                            <span class="block text-2xl font-bold text-center">22</span>
+                            <span class="block text-xs font-bold uppercase">Sep</span>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-brand-navy mb-2 hover:text-brand-gold transition cursor-pointer" onclick="openNews('news3')">Sustainability Initiative Launch</h4>
+                            <p class="text-slate-500 text-sm mb-3 line-clamp-2">Launching our green logistics roadmap to reduce carbon footprint in our transportation network.</p>
+                            <button onclick="openNews('news3')" class="text-xs font-bold text-brand-blue uppercase tracking-wider hover:underline">Read Full Story</button>
+                        </div>
+                    </div>
+
+                    <!-- News Item 4 -->
+                    <div class="min-w-[320px] md:min-w-[550px] snap-start bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex gap-6 items-start hover:shadow-lg transition">
+                        <div class="flex-shrink-0 bg-brand-light p-4 rounded-xl text-brand-navy">
+                            <span class="block text-2xl font-bold text-center">15</span>
+                            <span class="block text-xs font-bold uppercase">Aug</span>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-brand-navy mb-2 hover:text-brand-gold transition cursor-pointer" onclick="openNews('news4')">10,000 Shipments Milestone</h4>
+                            <p class="text-slate-500 text-sm mb-3 line-clamp-2">Celebrating a major operational milestone of delivering 10,000 successful shipments globally.</p>
+                            <button onclick="openNews('news4')" class="text-xs font-bold text-brand-blue uppercase tracking-wider hover:underline">Read Full Story</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4 text-center md:hidden">
+                    <button class="items-center gap-2 text-brand-navy font-bold hover:text-brand-gold transition inline-flex">
+                        View Archive <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA / Contact Section -->
+        <section id="contact" class="py-24 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-brand-navy rounded-3xl shadow-2xl overflow-hidden reveal">
+                    <div class="grid grid-cols-1 md:grid-cols-2">
+                        <div class="p-10 md:p-16 text-white flex flex-col justify-center">
+                            <span class="text-brand-gold font-bold uppercase tracking-wider text-sm mb-2">Get in Touch</span>
+                            <h3 class="text-3xl font-bold mb-6">Ready to Move Your Cargo?</h3>
+                            <p class="text-slate-300 mb-8">
+                                Contact us for a customized quote. Our team acts as an extension of your business, ensuring seamless global trade.
+                            </p>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded bg-white/10 flex items-center justify-center"><i class="ph-fill ph-phone text-brand-gold"></i></div>
+                                    <div>
+                                        <div class="text-xs text-slate-400 uppercase">Call Us</div>
+                                        <div class="font-bold">022-49701959</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded bg-white/10 flex items-center justify-center"><i class="ph-fill ph-envelope text-brand-gold"></i></div>
+                                    <div>
+                                        <div class="text-xs text-slate-400 uppercase">Email Us</div>
+                                        <div class="font-bold">sales@ymlogistics.in</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-10 md:p-16">
+                            <form class="space-y-4" onsubmit="event.preventDefault(); switchView('quote');">
+                                <div class="text-center p-8">
+                                    <h4 class="text-xl font-bold text-brand-navy mb-4">Looking for a detailed quote?</h4>
+                                    <p class="text-slate-500 mb-6">Fill out our comprehensive quote form to get accurate pricing tailored to your specific shipment needs.</p>
+                                    <button class="w-full bg-brand-gold hover:bg-orange-600 text-white font-bold py-4 rounded transition shadow-lg">
+                                        Go to Quote Form
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- =========================================
+          QUOTE VIEW (NEW PAGE)
+    ========================================== -->
+    <div id="quote-view" class="view-section pt-32 pb-20 bg-slate-50 flex-grow min-h-screen">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <button onclick="switchView('home')" class="mb-8 flex items-center gap-2 text-brand-navy font-bold hover:text-brand-gold transition">
+                <i class="ph-bold ph-arrow-left"></i> Back to Home
+            </button>
+
+            <!-- Header Banner with Background Image -->
+            <div class="relative rounded-2xl overflow-hidden mb-12 shadow-xl animate-fade-in-up">
+                <!-- Image: Logistics Planning / Business theme -->
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop" class="w-full h-64 md:h-80 object-cover" alt="Get a Quote Background">
+                
+                <!-- Dark Overlay -->
+                <div class="absolute inset-0 bg-brand-navy/75 flex items-center justify-center flex-col text-center p-6">
+                    <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 tracking-wide">Get a Custom Quote</h1>
+                    <p class="text-xl text-slate-200 font-medium">Fast, free, and tailored to your needs.</p>
+                </div>
+            </div>
+
+            <!-- Quote Form -->
+            <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-slate-100 animate-fade-in-up">
+                <form onsubmit="event.preventDefault(); alert('Quote request submitted! We will contact you shortly.');" class="space-y-10">
+                    
+                    <!-- 1. Shipment Type -->
+                    <div>
+                        <label class="block text-lg font-bold text-brand-navy mb-4 border-l-4 border-brand-gold pl-3">Shipment Type</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                            <label class="flex items-center gap-3 p-4 border border-slate-200 rounded-xl cursor-pointer hover:border-brand-gold hover:bg-brand-light transition">
+                                <input type="checkbox" class="w-5 h-5 text-brand-gold rounded border-gray-300 focus:ring-brand-gold">
+                                <span class="font-medium text-slate-700">Ocean Freight</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 border border-slate-200 rounded-xl cursor-pointer hover:border-brand-gold hover:bg-brand-light transition">
+                                <input type="checkbox" class="w-5 h-5 text-brand-gold rounded border-gray-300 focus:ring-brand-gold">
+                                <span class="font-medium text-slate-700">Air Freight</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 border border-slate-200 rounded-xl cursor-pointer hover:border-brand-gold hover:bg-brand-light transition">
+                                <input type="checkbox" class="w-5 h-5 text-brand-gold rounded border-gray-300 focus:ring-brand-gold">
+                                <span class="font-medium text-slate-700">Road Transportation</span>
+                            </label>
+                            <!-- New Additions -->
+                            <label class="flex items-center gap-3 p-4 border border-slate-200 rounded-xl cursor-pointer hover:border-brand-gold hover:bg-brand-light transition">
+                                <input type="checkbox" class="w-5 h-5 text-brand-gold rounded border-gray-300 focus:ring-brand-gold">
+                                <span class="font-medium text-slate-700">Rail Freight</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 border border-slate-200 rounded-xl cursor-pointer hover:border-brand-gold hover:bg-brand-light transition">
+                                <input type="checkbox" class="w-5 h-5 text-brand-gold rounded border-gray-300 focus:ring-brand-gold">
+                                <span class="font-medium text-slate-700">Multimodal (e.g. Sea-Air)</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 border border-slate-200 rounded-xl cursor-pointer hover:border-brand-gold hover:bg-brand-light transition">
+                                <input type="checkbox" class="w-5 h-5 text-brand-gold rounded border-gray-300 focus:ring-brand-gold">
+                                <span class="font-medium text-slate-700">Project / Breakbulk</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 2. Service & Incoterms -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <label class="block text-lg font-bold text-brand-navy mb-4 border-l-4 border-brand-gold pl-3">Service Type</label>
+                            <div class="relative">
+                                <select class="w-full bg-slate-50 border border-slate-200 text-slate-700 font-medium rounded-xl p-4 appearance-none focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold">
+                                    <option value="" disabled selected>Select service...</option>
+                                    <option>Full Container Load (FCL)</option>
+                                    <option>Less than Container Load (LCL)</option>
+                                    <option>Reefer (Temperature Controlled)</option>
+                                    <option>Express Air Freight</option>
+                                    <option>Standard Air Freight</option>
+                                    <option>Full Truck Load (FTL)</option>
+                                    <option>Less than Truck Load (LTL)</option>
+                                    <option>Breakbulk / Non-Containerized</option>
+                                    <option>Ro-Ro (Vehicle Transport)</option>
+                                    <option>Charter Service (Air/Vessel)</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                                    <i class="ph-bold ph-caret-down text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- New Incoterms Field (Crucial for Logistics Quotes) -->
+                        <div>
+                            <label class="block text-lg font-bold text-brand-navy mb-4 border-l-4 border-brand-gold pl-3">Incoterms</label>
+                            <div class="relative">
+                                <select class="w-full bg-slate-50 border border-slate-200 text-slate-700 font-medium rounded-xl p-4 appearance-none focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold">
+                                    <option value="" disabled selected>Select terms...</option>
+                                    <option>EXW - Ex Works</option>
+                                    <option>FOB - Free on Board</option>
+                                    <option>CIF - Cost, Insurance & Freight</option>
+                                    <option>DAP - Delivered at Place</option>
+                                    <option>DDP - Delivered Duty Paid</option>
+                                    <option>FCA - Free Carrier</option>
+                                    <option>Don't Know / Need Advice</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                                    <i class="ph-bold ph-caret-down text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Route Details -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Origin -->
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100">
+                            <div class="flex items-center gap-2 mb-4 text-brand-blue">
+                                <i class="ph-fill ph-map-pin text-xl"></i>
+                                <h3 class="font-bold text-brand-navy">Origin</h3>
+                            </div>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1">City / Port</label>
+                                    <input type="text" placeholder="e.g. Nhava Sheva / Mumbai" class="w-full border-b border-slate-300 bg-transparent py-2 focus:outline-none focus:border-brand-gold transition">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Country</label>
+                                    <input type="text" placeholder="e.g. India" class="w-full border-b border-slate-300 bg-transparent py-2 focus:outline-none focus:border-brand-gold transition">
+                                </div>
+                                <div class="flex items-center gap-2 pt-2">
+                                    <input type="checkbox" class="text-brand-gold rounded border-gray-300"><span class="text-xs text-slate-500">Pick up required?</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Destination -->
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100">
+                            <div class="flex items-center gap-2 mb-4 text-brand-gold">
+                                <i class="ph-fill ph-flag-checkered text-xl"></i>
+                                <h3 class="font-bold text-brand-navy">Destination</h3>
+                            </div>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1">City / Port</label>
+                                    <input type="text" placeholder="e.g. Jebel Ali / Dubai" class="w-full border-b border-slate-300 bg-transparent py-2 focus:outline-none focus:border-brand-gold transition">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Country</label>
+                                    <input type="text" placeholder="e.g. UAE" class="w-full border-b border-slate-300 bg-transparent py-2 focus:outline-none focus:border-brand-gold transition">
+                                </div>
+                                <div class="flex items-center gap-2 pt-2">
+                                    <input type="checkbox" class="text-brand-gold rounded border-gray-300"><span class="text-xs text-slate-500">Door delivery required?</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Cargo Details -->
+                    <div>
+                        <label class="block text-lg font-bold text-brand-navy mb-4 border-l-4 border-brand-gold pl-3">Cargo Details</label>
+                        <textarea class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-700 h-32 focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold" placeholder="Please describe your cargo (e.g., Auto Parts, Pharma, Textiles). Include Estimated Weight (Kg), Volume (CBM), and Number of Packages if known."></textarea>
+                    </div>
+
+                    <!-- 5. Additional Services -->
+                    <div>
+                        <label class="block text-lg font-bold text-brand-navy mb-4 border-l-4 border-brand-gold pl-3">Additional Services</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                            <label class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 cursor-pointer transition">
+                                <input type="checkbox" class="w-5 h-5 text-brand-gold rounded border-gray-300 focus:ring-brand-gold">
+                                <span class="text-slate-700">Customs Clearance</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 cursor-pointer transition">
+                                <input type="checkbox" class="w-5 h-5 text-brand-gold rounded border-gray-300 focus:ring-brand-gold">
+                                <span class="text-slate-700">Cargo Insurance</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 cursor-pointer transition">
+                                <input type="checkbox" class="w-5 h-5 text-brand-gold rounded border-gray-300 focus:ring-brand-gold">
+                                <span class="text-slate-700">Warehousing & Storage</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 cursor-pointer transition">
+                                <input type="checkbox" class="w-5 h-5 text-brand-gold rounded border-gray-300 focus:ring-brand-gold">
+                                <span class="text-slate-700">Packaging / Palletization</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 cursor-pointer transition">
+                                <input type="checkbox" class="w-5 h-5 text-brand-gold rounded border-gray-300 focus:ring-brand-gold">
+                                <span class="text-slate-700">Dangerous Goods Handling</span>
+                            </label>
+                            <!-- New Value-Added Services -->
+                            <label class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 cursor-pointer transition">
+                                <input type="checkbox" class="w-5 h-5 text-brand-gold rounded border-gray-300 focus:ring-brand-gold">
+                                <span class="text-slate-700">Fumigation / Phytosanitary</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 cursor-pointer transition">
+                                <input type="checkbox" class="w-5 h-5 text-brand-gold rounded border-gray-300 focus:ring-brand-gold">
+                                <span class="text-slate-700">Cargo Survey / Inspection</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 cursor-pointer transition">
+                                <input type="checkbox" class="w-5 h-5 text-brand-gold rounded border-gray-300 focus:ring-brand-gold">
+                                <span class="text-slate-700">Duty Drawback / Tax Advice</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 6. Contact Information -->
+                    <div>
+                        <label class="block text-lg font-bold text-brand-navy mb-4 border-l-4 border-brand-gold pl-3">Contact Information</label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold text-brand-navy uppercase mb-2">Company Name</label>
+                                <input type="text" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-brand-gold" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-brand-navy uppercase mb-2">Contact Person Name</label>
+                                <input type="text" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-brand-gold" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-brand-navy uppercase mb-2">Email ID</label>
+                                <input type="email" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-brand-gold" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-brand-navy uppercase mb-2">Phone Number</label>
+                                <input type="tel" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-brand-gold" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-6">
+                        <button type="submit" class="w-full bg-brand-navy hover:bg-brand-blue text-white text-xl font-bold py-5 rounded-2xl shadow-xl hover:shadow-2xl transition transform hover:-translate-y-1 flex items-center justify-center gap-3">
+                            Get My Free Quote
+                            <i class="ph-bold ph-paper-plane-right"></i>
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+          SERVICES DETAIL VIEW 
+    ========================================== -->
+    <div id="services-view" class="view-section pt-32 pb-20 bg-slate-50 flex-grow min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex items-center justify-between mb-8">
+                <button onclick="switchView('home')" class="flex items-center gap-2 text-brand-navy font-bold hover:text-brand-gold transition">
+                    <i class="ph-bold ph-arrow-left"></i> Back to Home
+                </button>
+            </div>
+            
+            <div class="text-center mb-16">
+                <span class="text-brand-gold font-bold tracking-wider uppercase text-sm mb-2 block">Complete Portfolio</span>
+                <h1 class="text-4xl md:text-5xl font-bold text-brand-navy">Our Specialized Services</h1>
+                <p class="mt-4 text-slate-500 max-w-2xl mx-auto text-lg">
+                    Comprehensive solutions from Customs Clearance to Project Cargo Management.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-12">
+                <!-- 1. Customs Clearance -->
+                <div class="bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden flex flex-col md:flex-row">
+                    <div class="md:w-1/3 relative">
+                        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=1000&auto=format&fit=crop" alt="Customs Clearance" class="w-full h-full object-cover min-h-[300px]">
+                        <div class="absolute inset-0 bg-brand-navy/10"></div>
+                    </div>
+                    <div class="p-8 md:w-2/3">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="ph-duotone ph-stamp text-4xl text-brand-gold"></i>
+                            <h2 class="text-2xl font-bold text-brand-navy">Customs Clearance</h2>
+                        </div>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            YM LOGISTICS is well versed with Customs rules and regulations which ensures clearance on account of proactive analysis. We also take care of full documentation and record maintenance throughout the customs clearance process. Our team of professionals works closely with Customs to enable smooth and speedy customs clearance for further development. You can be relaxed about your shipment/consignment is in safe and professional hands.
+                        </p>
+                        <div class="bg-slate-50 p-6 rounded-lg border border-slate-100">
+                            <h4 class="font-bold text-brand-navy text-sm mb-3">We have experience in Customs Clearance under various EXIM schemes:</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-500">
+                                <span class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-brand-gold"></i> DEEC & EPCG Schemes</span>
+                                <span class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-brand-gold"></i> 100% EOU Management</span>
+                                <span class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-brand-gold"></i> Re-Export & Re-Import</span>
+                                <span class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-brand-gold"></i> Project Registration</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Freight Forwarding -->
+                <div class="bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden flex flex-col md:flex-row-reverse">
+                    <div class="md:w-1/3 relative">
+                        <img src="service-forwarding.jpg" alt="Freight Forwarding" class="w-full h-full object-cover min-h-[300px]">
+                        <div class="absolute inset-0 bg-brand-navy/10"></div>
+                    </div>
+                    <div class="p-8 md:w-2/3">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="ph-duotone ph-globe-hemisphere-west text-4xl text-brand-gold"></i>
+                            <h2 class="text-2xl font-bold text-brand-navy">Freight Forwarding</h2>
+                        </div>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            Y M LOGISTICS is associated with well-established global freight and trade network, offering a single source solution to managing freight. As a leader, we provide both Ocean & Air Freight Forwarding services. Our network covers all major cities of India. We ensure the safety of your consignment by monitoring every stage of the process, delivering without restrictions on volume or destination.
+                        </p>
+                        <div class="bg-slate-50 p-6 rounded-lg border border-slate-100">
+                            <h4 class="font-bold text-brand-navy text-sm mb-3">Service Highlights:</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-500">
+                                <span class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-brand-gold"></i> Ocean & Air Forwarding</span>
+                                <span class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-brand-gold"></i> Door-to-Door / Port-to-Port</span>
+                                <span class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-brand-gold"></i> Sea Consolidations (LCL)</span>
+                                <span class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-brand-gold"></i> Outbound & Inbound Worldwide</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Project / Breakbulk Cargo -->
+                <div class="bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden flex flex-col md:flex-row">
+                    <div class="md:w-1/3 relative">
+                        <img src="service-pcm.jpg" alt="Project Cargo" class="w-full h-full object-cover min-h-[300px]">
+                        <div class="absolute inset-0 bg-brand-navy/10"></div>
+                    </div>
+                    <div class="p-8 md:w-2/3">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="ph-duotone ph-crane-tower text-4xl text-brand-gold"></i>
+                            <h2 class="text-2xl font-bold text-brand-navy">Project Cargo Management</h2>
+                        </div>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            We specialize in ODC (Over Dimensional Cargo), OWC, and Heavy-Lift cargoes, serving sectors like Power, Infrastructure, Mining, Automotive, Steel, Paper, and T&D. We handle customs clearance, project registration, and multimodal transport (Ocean, River, Road).
+                        </p>
+                        <div class="bg-slate-50 p-6 rounded-lg border border-slate-100">
+                            <h4 class="font-bold text-brand-navy text-sm mb-3">Capabilities:</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-500">
+                                <span class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-brand-gold"></i> Detailed Route Surveys</span>
+                                <span class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-brand-gold"></i> Constructing RO-RO Jetties</span>
+                                <span class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-brand-gold"></i> River Bypass / Bridges / Culverts</span>
+                                <span class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-brand-gold"></i> Heavy Lift & ODC</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Transportation Services -->
+                <div class="bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden flex flex-col md:flex-row-reverse">
+                    <div class="md:w-1/3 relative">
+                        <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?q=80&w=1000&auto=format&fit=crop" alt="Transportation" class="w-full h-full object-cover min-h-[300px]">
+                        <div class="absolute inset-0 bg-brand-navy/10"></div>
+                    </div>
+                    <div class="p-8 md:w-2/3">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="ph-duotone ph-truck text-4xl text-brand-gold"></i>
+                            <h2 class="text-2xl font-bold text-brand-navy">Transportation Services</h2>
+                        </div>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            We arrange for different types of transportation suited for the nature of cargoes. Transportation is the backbone of logistics supporting global trade. We offer "best-in-class" and cost-effective transportation as defined by our customer's needs.
+                        </p>
+                        <div class="bg-slate-50 p-6 rounded-lg border border-slate-100">
+                            <h4 class="font-bold text-brand-navy text-sm mb-3">Why Choose Us:</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-500">
+                                <span class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-brand-gold"></i> 24/7 Dedicated Support</span>
+                                <span class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-brand-gold"></i> Advance Booking System</span>
+                                <span class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-brand-gold"></i> Transparent Pricing</span>
+                                <span class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-brand-gold"></i> Guaranteed Availability</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Warehousing & Insurance -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- Warehousing -->
+                    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden">
+                        <div class="h-48 overflow-hidden relative">
+                           <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?q=80&w=1000&auto=format&fit=crop" alt="Warehousing" class="w-full h-full object-cover">
+                           <div class="absolute inset-0 bg-brand-navy/10"></div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center gap-3 mb-4">
+                                <i class="ph-duotone ph-warehouse text-4xl text-brand-gold"></i>
+                                <h2 class="text-2xl font-bold text-brand-navy">Warehousing</h2>
+                            </div>
+                            <p class="text-slate-600 mb-6 text-sm leading-relaxed">
+                                We offer secure storage and warehousing facilities. Our associated warehouses are secure, clean, temperature-controlled, fire-resistant, and insured. We help you reduce capital operating costs.
+                            </p>
+                            <ul class="space-y-3 text-sm text-slate-500">
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check text-brand-gold"></i> Dry Area & Cold Storage Warehouses</li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check text-brand-gold"></i> HAZ & NON-HAZ Goods Storage</li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check text-brand-gold"></i> Bonded Warehousing</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Insurance -->
+                    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden">
+                        <div class="h-48 overflow-hidden relative">
+                           <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1000&auto=format&fit=crop" alt="Insurance" class="w-full h-full object-cover">
+                           <div class="absolute inset-0 bg-brand-navy/10"></div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center gap-3 mb-4">
+                                <i class="ph-duotone ph-shield-check text-4xl text-brand-gold"></i>
+                                <h2 class="text-2xl font-bold text-brand-navy">Insurance</h2>
+                            </div>
+                            <p class="text-slate-600 mb-6 text-sm leading-relaxed">
+                                We are associated with well-established leading insurance providers to ensure your goods are covered against all risks. We also assist with claims settlement.
+                            </p>
+                            <ul class="space-y-3 text-sm text-slate-500">
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check text-brand-gold"></i> Cargo Insurance</li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check text-brand-gold"></i> Transit Insurance</li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check text-brand-gold"></i> Storage Insurance</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Post Clearance & Consultancy -->
+                <div class="bg-brand-navy rounded-2xl shadow-lg p-8 text-white relative overflow-hidden">
+                    <div class="absolute right-0 top-0 h-full w-1/3 opacity-10">
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=1000&auto=format&fit=crop" class="h-full w-full object-cover" alt="Consultancy">
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="ph-duotone ph-gavel text-4xl text-brand-gold"></i>
+                            <h2 class="text-2xl font-bold">Post Clearance & Indirect Taxation</h2>
+                        </div>
+                        <p class="text-slate-300 mb-6 max-w-2xl">
+                            Our services extend beyond simple clearance. We handle complex post-clearance activities and EXIM related indirect taxation matters to maximize your benefits and ensure compliance.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-sm text-slate-300">
+                            <span class="flex items-center gap-2"><i class="ph-fill ph-check text-brand-gold"></i> Settlement of DBK & GST</span>
+                            <span class="flex items-center gap-2"><i class="ph-fill ph-check text-brand-gold"></i> RD Refund Claims</span>
+                            <span class="flex items-center gap-2"><i class="ph-fill ph-check text-brand-gold"></i> SVB Finalization</span>
+                            <span class="flex items-center gap-2"><i class="ph-fill ph-check text-brand-gold"></i> Duty Refunds</span>
+                            <span class="flex items-center gap-2"><i class="ph-fill ph-check text-brand-gold"></i> Project Reconciliation</span>
+                            <span class="flex items-center gap-2"><i class="ph-fill ph-check text-brand-gold"></i> Cancellation of Bond & BG</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+          ABOUT US VIEW 
+    ========================================== -->
+    <div id="about-view" class="view-section pt-32 pb-20 bg-slate-50 flex-grow min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between mb-8">
+                <button onclick="switchView('home')" class="flex items-center gap-2 text-brand-navy font-bold hover:text-brand-gold transition">
+                    <i class="ph-bold ph-arrow-left"></i> Back to Home
+                </button>
+            </div>
+
+            <!-- Header Banner (Privacy Policy Style) -->
+            <div class="relative rounded-2xl overflow-hidden mb-16 shadow-xl animate-fade-in-up">
+                <!-- New Image for Company Profile -->
+                <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=2070&auto=format&fit=crop" class="w-full h-64 md:h-80 object-cover" alt="YM Logistics Global Network">
+                <div class="absolute inset-0 bg-brand-navy/70 flex items-center justify-center flex-col text-center p-4">
+                    <h1 class="text-4xl md:text-6xl font-bold text-white tracking-wide mb-2">About Us</h1>
+                    <p class="text-brand-gold text-lg font-medium uppercase tracking-widest">Excellence in Global Logistics</p>
+                </div>
+            </div>
+            
+            <div class="space-y-16 animate-fade-in-up">
+                
+                <!-- Section 1: Company Profile -->
+                <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="relative h-full min-h-[400px] rounded-2xl overflow-hidden shadow-xl group order-2 lg:order-1">
+                        <img src="about.png" alt="YM Logistics Corporate Office" class="absolute inset-0 w-full h-full object-cover transition transform group-hover:scale-105 duration-700">
+                        <div class="absolute inset-0 bg-brand-navy/10"></div>
+                    </div>
+                    <div class="order-1 lg:order-2">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-1 h-12 bg-brand-gold rounded-full"></div>
+                            <h2 class="text-3xl md:text-4xl font-bold text-brand-navy">Company Profile</h2>
+                        </div>
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 prose max-w-none text-slate-600 leading-relaxed text-lg">
+                            <p>
+                                <strong>Y M LOGISTICS</strong> is a premier organization dedicated to providing comprehensive solutions in the fields of Customs Clearing, Freight Booking, Transportation, Warehousing, and EXIM-related Indirect Taxation. Based in India, we have established ourselves as a pivotal link in the global supply chain, bridging the gap between Indian markets and international trade hubs.
+                            </p>
+                            <p>
+                                Founded on the principles of integrity and efficiency, Y M Logistics has evolved from a specialized service provider into a holistic logistics partner. We cater to a diverse clientele ranging from small businesses to large multinational corporations, ensuring that every consignment—whether a small parcel or heavy industrial machinery—is handled with the utmost precision and care.
+                            </p>
+                            <p>
+                                Our expertise extends beyond mere transportation. We act as strategic consultants for our clients, navigating the complex regulatory landscape of Indian Customs to ensure compliance while optimizing costs. With a strong foothold in major ports and a robust network of global partners, Y M Logistics is committed to delivering excellence at every step of the journey.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Why Y M Logistics -->
+                <section class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-1 h-12 bg-brand-gold rounded-full"></div>
+                            <h2 class="text-3xl md:text-4xl font-bold text-brand-navy">Why Y M Logistics?</h2>
+                        </div>
+                        <div class="space-y-6 text-slate-600 text-lg leading-relaxed">
+                            <p>
+                                In a crowded logistics market, Y M Logistics stands out through its deep-rooted domain expertise and unwavering commitment to customer success. We understand that logistics is the backbone of your business, and any delay can have cascading effects.
+                            </p>
+                            <p>
+                                We have been successful in offering our customers a range of effective and specialized solutions, including:
+                            </p>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-3">
+                                    <i class="ph-fill ph-check-circle text-brand-gold text-xl mt-1"></i>
+                                    <span><strong>Complete Domain Expertise:</strong> In-depth knowledge of shipping, logistics, and customs regulations.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="ph-fill ph-check-circle text-brand-gold text-xl mt-1"></i>
+                                    <span><strong>Proactive Analysis:</strong> We anticipate potential hurdles before they become problems, ensuring smooth clearance.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="ph-fill ph-check-circle text-brand-gold text-xl mt-1"></i>
+                                    <span><strong>Tailored Solutions:</strong> From Port-to-Port to Door-to-Door delivery, we customize our services to fit your specific needs.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="relative h-full min-h-[400px] rounded-2xl overflow-hidden shadow-lg group">
+                        <!-- Updated Image for Why Y M Logistics -->
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1000&auto=format&fit=crop" alt="Why Y M Logistics - Partnership" class="absolute inset-0 w-full h-full object-cover transition transform group-hover:scale-105 duration-700">
+                        <div class="absolute inset-0 bg-brand-navy/10 group-hover:bg-brand-navy/0 transition"></div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Why Choose Us -->
+                <section>
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-1 h-12 bg-brand-gold rounded-full"></div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-brand-navy">Why Choose Us?</h2>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Card 1 -->
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl transition hover:-translate-y-1 duration-300">
+                            <div class="w-14 h-14 bg-brand-light rounded-full flex items-center justify-center text-brand-navy mb-6">
+                                <i class="ph-fill ph-chart-line-up text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-brand-navy mb-3">Operational Excellence</h3>
+                            <p class="text-slate-500">
+                                Our team of skilled professionals ensures that all services are delivered at par with international standards. We constantly enhance our solutions based on prevalent market conditions to ensure optimal utility for our clients.
+                            </p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl transition hover:-translate-y-1 duration-300">
+                            <div class="w-14 h-14 bg-brand-light rounded-full flex items-center justify-center text-brand-navy mb-6">
+                                <i class="ph-fill ph-file-text text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-brand-navy mb-3">Documentation Mastery</h3>
+                            <p class="text-slate-500">
+                                We take full responsibility for documentation and record maintenance throughout the process. Our proficiency in schemes like DEEC, EPCG, and Project Registration ensures you maximize your benefits.
+                            </p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl transition hover:-translate-y-1 duration-300">
+                            <div class="w-14 h-14 bg-brand-light rounded-full flex items-center justify-center text-brand-navy mb-6">
+                                <i class="ph-fill ph-users-three text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-brand-navy mb-3">Customer-Centric Approach</h3>
+                            <p class="text-slate-500">
+                                We don't just work for you; we work with you. Our personalized solutions ensure that you derive optimal satisfaction. We maintain transparency and keep you informed at every stage of the logistics cycle.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Our Mission -->
+                <section class="relative rounded-3xl overflow-hidden shadow-2xl">
+                    <div class="absolute inset-0 bg-brand-navy">
+                        <img src="https://images.unsplash.com/photo-1626261543883-9b2650742a78?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-20 mix-blend-overlay" alt="Mission Background">
+                    </div>
+                    <div class="relative z-10 p-12 md:p-20 text-center max-w-4xl mx-auto">
+                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-gold/20 mb-6 text-brand-gold">
+                            <i class="ph-fill ph-target text-4xl"></i>
+                        </div>
+                        <h2 class="text-3xl md:text-5xl font-bold text-white mb-8">Our Mission</h2>
+                        <div class="relative">
+                            <i class="ph-fill ph-quotes text-6xl text-white/10 absolute -top-8 -left-4"></i>
+                            <p class="text-xl md:text-2xl text-slate-200 font-medium italic leading-relaxed">
+                                "We believe in Customers satisfaction is our mission, and endeavor to work with passion and to take challenges and not just sustain, but rise over others in the present industry scenario."
+                            </p>
+                            <i class="ph-fill ph-quotes text-6xl text-white/10 absolute -bottom-8 -right-4 rotate-180"></i>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+          PRIVACY POLICY VIEW 
+    ========================================== -->
+    <div id="privacy-view" class="view-section pt-32 pb-20 bg-white flex-grow min-h-screen">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <button onclick="switchView('home')" class="mb-8 flex items-center gap-2 text-brand-navy font-bold hover:text-brand-gold transition">
+                <i class="ph-bold ph-arrow-left"></i> Back to Home
+            </button>
+            
+            <div class="relative rounded-2xl overflow-hidden mb-12 shadow-xl animate-fade-in-up">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop" class="w-full h-48 object-cover" alt="Data Security">
+                <div class="absolute inset-0 bg-brand-navy/60 flex items-center justify-center">
+                    <h1 class="text-4xl font-bold text-white tracking-wide">Privacy Policy</h1>
+                </div>
+            </div>
+
+            <p class="text-sm text-slate-500 mb-8 text-center animate-fade-in-up">Last Updated: November 2025</p>
+
+            <div class="prose prose-slate max-w-none text-slate-600 animate-fade-in-up">
+                <p>At YM Logistics, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy outlines how we collect, use, and safeguard your data when you visit our website or use our logistics services.</p>
+
+                <h3 class="text-xl font-bold text-brand-navy mt-8 mb-4">1. Information We Collect</h3>
+                <p>We may collect personal information such as your name, email address, phone number, company name, and shipment details when you:</p>
+                <ul class="list-disc pl-6 space-y-2 mb-6">
+                    <li>Request a quote for our services.</li>
+                    <li>Contact our customer support team.</li>
+                    <li>Sign up for our newsletters or updates.</li>
+                </ul>
+
+                <h3 class="text-xl font-bold text-brand-navy mt-8 mb-4">2. How We Use Your Information</h3>
+                <p>The information we collect is used to:</p>
+                <ul class="list-disc pl-6 space-y-2 mb-6">
+                    <li>Process and manage your shipments and orders.</li>
+                    <li>Communicate with you regarding your service requests.</li>
+                    <li>Improve our website and services based on user feedback.</li>
+                    <li>Comply with legal obligations and customs regulations (e.g., KYC documents for clearance).</li>
+                </ul>
+
+                <h3 class="text-xl font-bold text-brand-navy mt-8 mb-4">3. Data Security</h3>
+                <p>We implement appropriate technical and organizational measures to protect your personal data against unauthorized access, alteration, disclosure, or destruction. However, please note that no method of transmission over the internet is 100% secure.</p>
+
+                <h3 class="text-xl font-bold text-brand-navy mt-8 mb-4">4. Sharing of Information</h3>
+                <p>We do not sell or rent your personal information to third parties. We may share your data with trusted partners (such as carriers, customs brokers, and insurance providers) solely for the purpose of fulfilling your logistics requirements.</p>
+
+                <h3 class="text-xl font-bold text-brand-navy mt-8 mb-4">5. Contact Us</h3>
+                <p>If you have any questions about this Privacy Policy, please contact us at:</p>
+                <div class="bg-slate-50 p-6 rounded-lg mt-4 border-l-4 border-brand-gold">
+                    <p class="font-bold text-brand-navy">YM Logistics</p>
+                    <p>A-218, Shiv Chamber, Plot No. 21, Sector - 11</p>
+                    <p>CBD Belapur, Navi Mumbai - 400 614.</p>
+                    <p class="mt-2">Phone: 022-49701959</p>
+                    <p>Email: <a href="mailto:sales@ymlogistics.in" class="text-brand-blue hover:underline">sales@ymlogistics.in</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+          TERMS OF SERVICE VIEW
+    ========================================== -->
+    <div id="terms-view" class="view-section pt-32 pb-20 bg-white flex-grow min-h-screen">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <button onclick="switchView('home')" class="mb-8 flex items-center gap-2 text-brand-navy font-bold hover:text-brand-gold transition">
+                <i class="ph-bold ph-arrow-left"></i> Back to Home
+            </button>
+            
+            <div class="relative rounded-2xl overflow-hidden mb-12 shadow-xl animate-fade-in-up">
+                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=2070&auto=format&fit=crop" class="w-full h-48 object-cover" alt="Terms and Conditions">
+                <div class="absolute inset-0 bg-brand-navy/60 flex items-center justify-center">
+                    <h1 class="text-4xl font-bold text-white tracking-wide">Terms of Service</h1>
+                </div>
+            </div>
+
+            <p class="text-sm text-slate-500 mb-8 text-center animate-fade-in-up">Effective Date: November 2025</p>
+
+            <div class="prose prose-slate max-w-none text-slate-600 animate-fade-in-up">
+                <p>Welcome to YM Logistics. By accessing our website or utilizing our logistics services, you agree to comply with and be bound by the following Terms of Service.</p>
+
+                <h3 class="text-xl font-bold text-brand-navy mt-8 mb-4">1. Scope of Services</h3>
+                <p>YM Logistics provides freight forwarding, customs clearance, transportation, warehousing, and consultancy services. We act as an agent on behalf of the customer for the purpose of arranging transportation and logistics services.</p>
+
+                <h3 class="text-xl font-bold text-brand-navy mt-8 mb-4">2. Customer Obligations</h3>
+                <p>The customer is responsible for:</p>
+                <ul class="list-disc pl-6 space-y-2 mb-6">
+                    <li>Providing accurate, complete, and timely documentation (Invoices, Packing Lists, KYC).</li>
+                    <li>Ensuring goods are properly packed and labeled for transport.</li>
+                    <li>Declaring the correct value and nature of goods to Customs authorities.</li>
+                </ul>
+
+                <h3 class="text-xl font-bold text-brand-navy mt-8 mb-4">3. Prohibited Goods</h3>
+                <p>We do not transport illegal items, hazardous materials undeclared as per IMDG/IATA regulations, or items prohibited by Indian Customs law. Failure to declare hazardous goods may result in penalties and legal action.</p>
+
+                <h3 class="text-xl font-bold text-brand-navy mt-8 mb-4">4. Liability and Insurance</h3>
+                <p>YM Logistics is not liable for loss or damage to goods unless directly caused by our proven negligence. Liability is limited as per standard trading conditions. We strongly recommend customers opt for Cargo Insurance for comprehensive protection.</p>
+
+                <h3 class="text-xl font-bold text-brand-navy mt-8 mb-4">5. Payment Terms</h3>
+                <p>All invoices must be settled within the agreed credit period. Late payments may attract interest. Duties and taxes paid on behalf of the client are subject to immediate reimbursement.</p>
+
+                <h3 class="text-xl font-bold text-brand-navy mt-8 mb-4">6. Jurisdiction</h3>
+                <p>These terms shall be governed by the laws of India. Any disputes arising out of these terms shall be subject to the exclusive jurisdiction of the courts in Navi Mumbai, Maharashtra.</p>
+                
+                 <div class="bg-slate-50 p-6 rounded-lg mt-8 border-l-4 border-brand-gold">
+                    <p class="font-bold text-brand-navy">Contact for Legal Queries:</p>
+                    <p>YM Logistics - Legal Department</p>
+                    <p>Phone: 022-49701959</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+          BLOG DETAIL VIEW (NEW)
+    ========================================== -->
+    <div id="blog-detail-view" class="view-section pt-32 pb-20 bg-white flex-grow min-h-screen">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <button onclick="switchView('home')" class="mb-8 flex items-center gap-2 text-brand-navy font-bold hover:text-brand-gold transition">
+                <i class="ph-bold ph-arrow-left"></i> Back to Home
+            </button>
+            
+            <article id="blog-content">
+                <!-- Content injected via JS -->
+            </article>
+        </div>
+    </div>
+
+    <!-- =========================================
+          NEWS DETAIL VIEW (NEW)
+    ========================================== -->
+    <div id="news-detail-view" class="view-section pt-32 pb-20 bg-white flex-grow min-h-screen">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <button onclick="switchView('home')" class="mb-8 flex items-center gap-2 text-brand-navy font-bold hover:text-brand-gold transition">
+                <i class="ph-bold ph-arrow-left"></i> Back to Home
+            </button>
+            
+            <article id="news-content">
+                <!-- Content injected via JS -->
+            </article>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-brand-navy border-t border-white/10 pt-16 pb-8 text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <!-- ENLARGED LOGO: Changed h-10 to h-24 -->
+                    <img src="https://static.wixstatic.com/media/ef5978_487e189d666140f6b3f5fea07d2bbc37~mv2.png/v1/crop/x_134,y_434,w_1217,h_688/fill/w_980,h_554,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Untitled%20design%20(2).png" alt="YM Logistics" class="h-24 mb-6 brightness-0 invert opacity-80">
+                    <p class="text-sm leading-relaxed mb-6">
+                        Your trusted partner for global logistics, ensuring your goods move efficiently across borders.
+                    </p>
+                    
+                    <!-- Social Media Icons -->
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:text-white transition-all duration-300" aria-label="Facebook">
+                            <i class="ph-fill ph-facebook-logo text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#E4405F] hover:text-white transition-all duration-300" aria-label="Instagram">
+                            <i class="ph-fill ph-instagram-logo text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#0A66C2] hover:text-white transition-all duration-300" aria-label="LinkedIn">
+                            <i class="ph-fill ph-linkedin-logo text-xl"></i>
+                        </a>
+                        <!-- Updated Twitter to X Logo -->
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-black hover:text-white transition-all duration-300" aria-label="X (Twitter)">
+                            <i class="ph-fill ph-x-logo text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#25D366] hover:text-white transition-all duration-300" aria-label="WhatsApp">
+                            <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><button onclick="switchView('home')" class="hover:text-brand-gold transition text-left">Home</button></li>
+                        <li><button onclick="switchView('about')" class="hover:text-brand-gold transition text-left">About Us</button></li>
+                        <li><button onclick="switchView('services')" class="hover:text-brand-gold transition text-left">Services</button></li>
+                        <!-- Updated Footer Link -->
+                        <li><button onclick="switchView('quote')" class="hover:text-brand-gold transition text-left">Get Quote</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">Services</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><button onclick="switchView('services')" class="hover:text-brand-gold transition text-left">Freight Forwarding</button></li>
+                        <li><button onclick="switchView('services')" class="hover:text-brand-gold transition text-left">Customs Clearance</button></li>
+                        <li><button onclick="switchView('services')" class="hover:text-brand-gold transition text-left">Project Cargo</button></li>
+                        <li><button onclick="switchView('services')" class="hover:text-brand-gold transition text-left">Warehousing</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">Contact Office</h4>
+                    <div class="space-y-4">
+                        <p class="text-sm leading-relaxed text-white">
+                            <strong class="text-brand-gold">Head Office:</strong><br>
+                            A-218, Shiv Chamber, Plot No. 21,<br>
+                            Sector - 11, CBD Belapur,<br>
+                            Navi Mumbai - 400 614.
+                        </p>
+                        <p class="text-sm leading-relaxed text-white">
+                            <strong class="text-brand-gold">Registered Office:</strong><br>
+                            904, Victory Park CHS, Plot No. 65,<br>
+                            Sector 17, Roadpali - Kalamboli<br>
+                            Panvel - 410218, Navi Mumbai.
+                        </p>
+                        <!-- Added Phone and Email -->
+                        <div class="pt-2 border-t border-white/10">
+                             <p class="text-sm text-white mb-2 flex items-center gap-2">
+                                <i class="ph-fill ph-phone text-brand-gold"></i>
+                                022-49701959
+                             </p>
+                             <p class="text-sm text-white flex items-center gap-2">
+                                <i class="ph-fill ph-envelope text-brand-gold"></i>
+                                sales@ymlogistics.in
+                             </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
+                <p>&copy; 2025 YM Logistics Services. All rights reserved.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <button onclick="switchView('privacy')" class="hover:text-white transition">Privacy Policy</button>
+                    <button onclick="switchView('terms')" class="hover:text-white transition">Terms of Service</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global Functions - Defined explicitly on window to ensure availability
+        window.openNews = function(newsId) {
+            const news = newsItems[newsId];
+            if (news) {
+                document.getElementById('news-content').innerHTML = news.content;
+                switchView('news-detail');
+            }
+        };
+
+        window.openBlog = function(blogId) {
+            const blog = blogs[blogId];
+            if (blog) {
+                document.getElementById('blog-content').innerHTML = blog.content;
+                switchView('blog-detail');
+            }
+        };
+
+        window.scrollBlogs = function(direction) {
+            const container = document.getElementById('blogs-container');
+            const scrollAmount = 400; 
+            if (direction === 'left') {
+                container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            } else {
+                container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            }
+        };
+
+        // NEW FUNCTION: Scroll logic for News Section
+        window.scrollNews = function(direction) {
+            const container = document.getElementById('news-container');
+            const scrollAmount = 550; // Adjusted for wider news cards
+            if (direction === 'left') {
+                container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            } else {
+                container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            }
+        };
+
+        window.switchView = function(viewName) {
+            document.querySelectorAll('.view-section').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            if (viewName === 'home') {
+                document.getElementById('home-view').classList.add('active');
+            } else if (viewName === 'services') {
+                const el = document.getElementById('services-view');
+                if(el) el.classList.add('active');
+            } else if (viewName === 'about') {
+                document.getElementById('about-view').classList.add('active');
+            } else if (viewName === 'privacy') {
+                document.getElementById('privacy-view').classList.add('active');
+            } else if (viewName === 'terms') {
+                document.getElementById('terms-view').classList.add('active');
+            } else if (viewName === 'quote') {
+                // Handle new quote view
+                const el = document.getElementById('quote-view');
+                if(el) el.classList.add('active');
+                window.scrollTo(0, 0);
+            } else if (viewName === 'blog-detail') {
+                document.getElementById('blog-detail-view').classList.add('active');
+                window.scrollTo(0, 0);
+            } else if (viewName === 'news-detail') {
+                document.getElementById('news-detail-view').classList.add('active');
+                window.scrollTo(0, 0);
+            }
+            
+            if (viewName !== 'blog-detail' && viewName !== 'news-detail' && viewName !== 'quote') {
+               window.scrollTo(0, 0);
+            }
+        };
+
+        window.scrollToSection = function(sectionId) {
+            setTimeout(() => {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth' });
+                }
+            }, 100);
+        };
+
+        window.toggleMobileMenu = function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        };
+
+        // Blog Data - Expanded Content with 6 Detailed Points
+        const blogs = {
+            'blog1': {
+                title: 'Navigating Global Trade Trends for 2026',
+                date: 'Nov 20, 2025',
+                image: 'https://images.unsplash.com/photo-1491472253230-a044054ca35f?q=80&w=1000&auto=format&fit=crop',
+                category: 'Logistics',
+                content: `
+                    <h1 class="text-3xl md:text-5xl font-bold text-brand-navy mb-6">Navigating Global Trade Trends for 2026</h1>
+                    <div class="relative h-96 rounded-2xl overflow-hidden mb-8">
+                        <img src="https://images.unsplash.com/photo-1491472253230-a044054ca35f?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover" alt="Global Trade Trends">
+                    </div>
+                    <div class="prose prose-lg text-slate-600 max-w-none">
+                        <p>As we stand on the precipice of 2026, the logistics landscape is undergoing a fundamental transformation. Supply chains are shifting from a focus on "Just-in-Time" efficiency to "Just-in-Case" resilience. Here are the six critical trends defining the future of global trade.</p>
+                        
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">1. The Green Revolution & Carbon Neutrality</h3>
+                        <p>Sustainability has moved from a corporate social responsibility initiative to a regulatory imperative. Shipping lines are investing in methanol and LNG-powered vessels. Clients are now demanding granular carbon reporting for every shipment, and carbon-neutral delivery options are becoming a competitive necessity.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">2. AI & Predictive Analytics</h3>
+                        <p>Artificial Intelligence is no longer experimental. It is actively being used to predict port congestion, optimize container stacking, and forecast demand. Predictive analytics allow logistics providers to foresee disruptions—such as weather events or labor strikes—weeks in advance, enabling proactive re-routing.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">3. Supply Chain Resilience & Diversification</h3>
+                        <p>The "China Plus One" strategy is accelerating. Manufacturing is diversifying into Vietnam, India, and Mexico. Logistics providers must now manage complex, multi-origin supply chains, requiring robust consolidation networks in these emerging manufacturing hubs.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">4. Digital Twins & Simulation</h3>
+                        <p>Companies are creating "Digital Twins" of their supply chains—virtual replicas that allow them to simulate scenarios. "What if the Suez Canal is blocked?" or "What if a supplier fails?" These simulations help in crafting robust contingency plans.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">5. Blockchain for Transparency</h3>
+                        <p>Smart contracts and blockchain ledgers are reducing paperwork and increasing trust. They provide an immutable record of a product's journey, essential for high-value goods and for proving provenance in industries like pharmaceuticals and luxury retail.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">6. Evolving Trade Regulations</h3>
+                        <p>With geopolitical tensions rising, sanctions and trade tariffs are changing rapidly. Automated compliance systems are essential to ensure that shipments do not get stuck at borders due to outdated regulatory data.</p>
+                        
+                        <div class="bg-slate-50 p-6 rounded-xl border-l-4 border-brand-gold my-8">
+                            <p class="font-bold text-brand-navy italic">"Future-proofing your supply chain requires a partner who invests in technology today to solve the problems of tomorrow."</p>
+                        </div>
+                    </div>
+                `
+            },
+            'blog2': {
+                title: 'Understanding New EXIM Policies',
+                date: 'Nov 15, 2025',
+                image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1000&auto=format&fit=crop',
+                category: 'Customs',
+                content: `
+                    <h1 class="text-3xl md:text-5xl font-bold text-brand-navy mb-6">Understanding New EXIM Policies: A Guide for Exporters</h1>
+                    <div class="relative h-96 rounded-2xl overflow-hidden mb-8">
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover" alt="EXIM Policies">
+                    </div>
+                    <div class="prose prose-lg text-slate-600 max-w-none">
+                        <p>India's Foreign Trade Policy is evolving to integrate deeper with global value chains. For businesses involved in cross-border trade, understanding these changes is non-negotiable. Here are six key policy areas impacting exporters and importers.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">1. Digitization and ICEGATE 2.0</h3>
+                        <p>The launch of ICEGATE 2.0 marks a shift towards a completely paperless customs environment. The platform now integrates with multiple Partner Government Agencies (PGAs), ensuring faster clearance but requiring absolute data accuracy in filings to avoid automated flags.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">2. Strict Rules of Origin (CAROTAR)</h3>
+                        <p>Under CAROTAR 2020, simple certificates of origin are no longer sufficient for claiming preferential duty. Importers must possess detailed cost-breakdown data from suppliers to prove value addition, ensuring trade pacts are not misused.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">3. Remission of Duties (RoDTEP)</h3>
+                        <p>The RoDTEP scheme replaces MEIS, offering rebates on embedded central, state, and local taxes. Exporters must ensure their products are correctly classified under the HSN codes eligible for these rates to maximize their refunds.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">4. E-Commerce Export Hubs</h3>
+                        <p>New policies are facilitating the setup of designated E-Commerce Export Hubs (ECEH). These zones offer expedited customs clearance and simplified return processing, a boon for D2C brands selling globally.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">5. Leveraging Free Trade Agreements (FTAs)</h3>
+                        <p>With new FTAs signed with nations like the UAE and Australia, duties on thousands of tariff lines have dropped to zero. Businesses need to actively review their supply sources to take advantage of these duty benefits.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">6. Authorized Economic Operator (AEO) Status</h3>
+                        <p>The government is aggressively promoting the AEO program. Obtaining AEO T1, T2, or T3 status grants privileges like deferred duty payment and direct port delivery (DPD), significantly reducing logistics costs.</p>
+                    </div>
+                `
+            },
+            'blog3': {
+                title: 'The Future of Warehousing',
+                date: 'Nov 10, 2025',
+                image: 'https://images.unsplash.com/photo-1587293852726-70cdb56c2866?q=80&w=1000&auto=format&fit=crop',
+                category: 'Warehousing',
+                content: `
+                    <h1 class="text-3xl md:text-5xl font-bold text-brand-navy mb-6">The Future of Warehousing: Automation & Efficiency</h1>
+                    <div class="relative h-96 rounded-2xl overflow-hidden mb-8">
+                        <img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover" alt="Future Warehousing">
+                    </div>
+                    <div class="prose prose-lg text-slate-600 max-w-none">
+                        <p>Warehousing is transforming from simple storage space into high-velocity fulfillment engines. Here are the six technological advancements redefining the four walls of the warehouse.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">1. Robotics and AS/RS</h3>
+                        <p>Automated Storage and Retrieval Systems (AS/RS) are maximizing vertical space usage. Autonomous Mobile Robots (AMRs) now work alongside humans to reduce travel time within the warehouse, boosting picking efficiency by up to 300%.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">2. Micro-Fulfillment Centers</h3>
+                        <p>To meet the demand for same-day delivery, warehousing is decentralizing. Small, highly automated micro-centers located in dense urban areas allow brands to stock high-velocity items closer to the end consumer.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">3. IoT and Real-Time Visibility</h3>
+                        <p>Every pallet and bin is becoming "smart." IoT sensors track inventory levels, temperature, and humidity in real-time. This visibility prevents stockouts and ensures quality control for sensitive goods like pharmaceuticals.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">4. Vertical Warehousing Solutions</h3>
+                        <p>With land prices soaring, the only way is up. Multi-story warehouses with ramp access for trucks are becoming common in metropolitan logistics parks, maximizing cubic capacity.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">5. Sustainable Infrastructure</h3>
+                        <p>Green warehousing is a priority. Features like solar roofing, skylights for natural lighting, and electric forklift fleets are standardizing to reduce the operational carbon footprint.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">6. Advanced WMS Integration</h3>
+                        <p>Modern Warehouse Management Systems (WMS) don't just record inventory; they optimize it. Using AI, they suggest the best put-away strategies and pick paths to minimize movement and maximize speed.</p>
+                    </div>
+                `
+            },
+            'blog4': {
+                title: 'Air Cargo vs Ocean Freight',
+                date: 'Nov 05, 2025',
+                image: 'https://images.unsplash.com/photo-1569154941061-e231b4725ef1?q=80&w=1000&auto=format&fit=crop',
+                category: 'Air Freight',
+                content: `
+                    <h1 class="text-3xl md:text-5xl font-bold text-brand-navy mb-6">Air Cargo vs Ocean Freight: Making the Right Strategic Choice</h1>
+                    <div class="relative h-96 rounded-2xl overflow-hidden mb-8">
+                        <img src="https://images.unsplash.com/photo-1569154941061-e231b4725ef1?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover" alt="Air vs Ocean">
+                    </div>
+                    <div class="prose prose-lg text-slate-600 max-w-none">
+                        <p>The decision between Air and Ocean freight is complex, involving tradeoffs between cost, speed, and risk. Here are six critical factors to consider when planning your logistics strategy.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">1. The Cost-Speed Equation</h3>
+                        <p>Air freight is typically 5-6 times more expensive than ocean freight but offers unmatched speed (3-5 days vs 30-45 days). The choice often depends on the margin of the goods; high-margin items can absorb the cost of speed.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">2. Reliability & Schedule Integrity</h3>
+                        <p>Air freight schedules are generally more reliable, with daily flights offering flexibility. Ocean freight is more susceptible to weather delays, port congestion, and "blank sailings" (cancelled trips) by shipping lines.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">3. Environmental Footprint</h3>
+                        <p>For companies with strict ESG goals, ocean freight is the greener choice, emitting significantly less CO2 per ton-mile compared to air cargo. Carbon offsets are increasingly being purchased for air shipments.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">4. Nature of Goods</h3>
+                        <p>Perishables, fashion, and high-value electronics favor air freight to minimize spoilage and obsolescence. Bulk commodities, raw materials, and heavy machinery are economically viable only via ocean transport.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">5. Inventory Carrying Costs</h3>
+                        <p>Faster transit times mean less capital tied up in inventory on the water. Air freight allows for "Just-in-Time" manufacturing, reducing the need for large warehouses and high stock levels.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">6. Hybrid Solutions (Sea-Air)</h3>
+                        <p>The middle ground is growing. Sea-Air solutions (e.g., Sea to Dubai, Air to Europe) offer a compromise—faster than ocean, cheaper than air—saving up to 40% on cost while cutting transit time by 50%.</p>
+                    </div>
+                `
+            },
+            'blog5': {
+                title: 'Managing ODC Shipments Safely',
+                date: 'Oct 28, 2025',
+                image: 'https://images.unsplash.com/photo-1621929747188-6b4e19136354?q=80&w=1000&auto=format&fit=crop',
+                category: 'Heavy Lift',
+                content: `
+                    <h1 class="text-3xl md:text-5xl font-bold text-brand-navy mb-6">The Engineering Behind ODC: Managing Heavy Lifts Safely</h1>
+                    <div class="relative h-96 rounded-2xl overflow-hidden mb-8">
+                        <img src="https://images.unsplash.com/photo-1621929747188-6b4e19136354?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover" alt="ODC Cargo">
+                    </div>
+                    <div class="prose prose-lg text-slate-600 max-w-none">
+                        <p>Over Dimensional Cargo (ODC) moves are engineering projects, not just transport jobs. Safely moving 100+ ton equipment requires precision planning. Here are the six pillars of successful ODC management.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">1. Detailed Route Surveys</h3>
+                        <p>Before movement begins, a technical team surveys the entire route. We check bridge load capacities, turning radii at intersections, and overhead clearance for power lines. This "blueprint" dictates the feasibility of the move.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">2. Hydraulic Modular Trailers</h3>
+                        <p>We use specialized hydraulic axles that can be combined end-to-end or side-by-side. These trailers can raise or lower the deck height to clear obstacles and distribute massive weight evenly across the road surface.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">3. Civil Engineering Interventions</h3>
+                        <p>Often, public infrastructure isn't ready for ODC. We may need to temporarily reinforce bridges, build bypass roads, or remove and reinstall street furniture (lights, dividers) to allow passage.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">4. Regulatory Permissions</h3>
+                        <p>Moving ODC requires a raft of approvals—from the Ministry of Road Transport (MoRTH), State Electricity Boards (for power shutdowns), and local police for traffic management. Coordination is key.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">5. Lashing and Securing</h3>
+                        <p>The science of lashing ensures the cargo doesn't shift during transit. We calculate G-forces and use certified chains, wire ropes, and weldings to secure the cargo to the trailer bed, verified by third-party surveyors.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">6. Escort and Piloting</h3>
+                        <p>ODC convoys never travel alone. Pilot vehicles travel ahead to warn oncoming traffic, and technical crews follow behind to handle any mechanical issues immediately, ensuring safety for public and cargo alike.</p>
+                    </div>
+                `
+            },
+            'blog6': {
+                title: 'Why Cargo Insurance Matters',
+                date: 'Oct 15, 2025',
+                image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop',
+                category: 'Insurance',
+                content: `
+                    <h1 class="text-3xl md:text-5xl font-bold text-brand-navy mb-6">Risk Mitigation: Why Comprehensive Cargo Insurance is Non-Negotiable</h1>
+                    <div class="relative h-96 rounded-2xl overflow-hidden mb-8">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover" alt="Cargo Insurance">
+                    </div>
+                    <div class="prose prose-lg text-slate-600 max-w-none">
+                        <p>Global logistics is fraught with risks, from rough seas to theft. Operating without adequate insurance is a gamble that can bankrupt a shipment. Here are six reasons why comprehensive coverage is essential.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">1. Limited Carrier Liability</h3>
+                        <p>Carriers (airlines/shipping lines) have limited liability defined by international conventions (like the Hague-Visby Rules). Their payout is often based on weight (e.g., $2 per kg), which is a fraction of the value for high-tech goods.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">2. General Average</h3>
+                        <p>In maritime law, if a ship is in danger and cargo must be sacrificed (e.g., jettisoned) to save the vessel, <em>all</em> cargo owners share the loss. Without insurance, you could be liable for thousands of dollars even if your own cargo is safe.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">3. Institute Cargo Clauses (A)</h3>
+                        <p>We recommend "All Risk" coverage under Institute Cargo Clause A. This covers theft, breakage, fire, sinking, and non-delivery. Clauses B and C offer more limited protection, suitable only for bulk, low-value commodities.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">4. Protection Door-to-Door</h3>
+                        <p>A good policy covers the goods from the moment they leave the supplier's warehouse until they reach the buyer's door, including intermediate storage and loading/unloading risks.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">5. Financial Security & Cash Flow</h3>
+                        <p>In the event of a total loss, insurance ensures you recover the invoice value plus freight and duty costs (usually CIF + 10%). This liquidity is vital for small and medium businesses to continue operations.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">6. Streamlined Claims</h3>
+                        <p>Professional logistics insurers have networks of surveyors globally. In the event of damage, they can quickly assess and settle claims, whereas claiming against a carrier can take years of litigation.</p>
+                    </div>
+                `
+            }
+        };
+
+        // News Data - Expanded with Full Stories
+        const newsItems = {
+            'news1': {
+                title: 'YM Logistics Expands Warehousing Network',
+                date: 'Nov 24, 2025',
+                content: `
+                    <h1 class="text-3xl md:text-4xl font-bold text-brand-navy mb-6">Strategic Expansion: New Bonded Warehouses in Navi Mumbai</h1>
+                    
+                    <div class="relative h-96 rounded-2xl overflow-hidden mb-8 shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover" alt="Warehouse Expansion">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+                            <p class="text-white text-sm italic">The new facility near JNPT Port</p>
+                        </div>
+                    </div>
+
+                    <div class="prose prose-lg text-slate-600 max-w-none">
+                        <p class="lead text-xl font-medium text-brand-navy mb-6">Navi Mumbai, November 24, 2025 — YM Logistics is proud to announce a significant expansion of our warehousing footprint with the opening of two new state-of-the-art facilities in the Navi Mumbai region, strategically located just 15 kilometers from the JNPT Port.</p>
+                        
+                        <p>In response to the surging demand for integrated logistics solutions following the post-pandemic trade boom, YM Logistics has invested significantly in infrastructure that bridges the gap between ocean freight and last-mile delivery. These new facilities are designed to serve as a central hub for our clients in the automotive, pharmaceutical, and retail sectors.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">Advanced Facility Specifications</h3>
+                        <p>The new logistics park spans over 50,000 square feet and features:</p>
+                        <ul class="list-disc pl-6 space-y-2 mb-6">
+                            <li><strong>Customs Bonded Area (20,000 sq. ft.):</strong> Allowing importers to store cargo without immediate duty payment, improving cash flow management for our clients.</li>
+                            <li><strong>Temperature-Controlled Zones:</strong> Dedicated cold storage for pharma and perishable goods, maintained between 2°C to 8°C.</li>
+                            <li><strong>Tech-Enabled Operations:</strong> Integration of a cloud-based Warehouse Management System (WMS) that provides clients with real-time visibility of their inventory via a dedicated portal.</li>
+                            <li><strong>Sustainability Focus:</strong> The facility is powered by 40% solar energy and features rainwater harvesting systems.</li>
+                        </ul>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">Strategic Impact</h3>
+                        <p>"This expansion is not just about adding square footage; it's about adding value," said the Director of Operations at YM Logistics. "By locating our warehouses closer to the port, we are drastically reducing drayage costs and transit times for our customers. This facility will act as a pivot point for our consolidation (LCL) services."</p>
+
+                        <p>The facility is fully operational as of today and has already begun accepting cargo for storage and distribution.</p>
+                    </div>
+                `
+            },
+            'news2': {
+                title: 'New Partnership for ODC Cargo',
+                date: 'Oct 05, 2025',
+                content: `
+                    <h1 class="text-3xl md:text-4xl font-bold text-brand-navy mb-6">Strengthening Heavy Lift Capabilities: Strategic Partnership Announcement</h1>
+                    
+                    <div class="relative h-96 rounded-2xl overflow-hidden mb-8 shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1580674684081-7617fbf3d745?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover" alt="Heavy Lift Cargo">
+                    </div>
+
+                    <div class="prose prose-lg text-slate-600 max-w-none">
+                        <p class="lead text-xl font-medium text-brand-navy mb-6">Mumbai, October 05, 2025 — YM Logistics has officially entered into a strategic partnership with 'Titan Haulage', a premier operator of specialized transport fleets in India, to aggressively enhance our Project Cargo capabilities.</p>
+                        
+                        <p>As India accelerates its infrastructure development, the demand for moving Over Dimensional Cargo (ODC) has reached an all-time high. This partnership combines YM Logistics' expertise in customs clearance and route planning with Titan Haulage's massive fleet of hydraulic assets.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">Expanded Fleet Access</h3>
+                        <p>This alliance provides YM Logistics with priority access to:</p>
+                        <ul class="list-disc pl-6 space-y-2 mb-6">
+                            <li><strong>Goldhofer Hydraulic Axles:</strong> Capable of carrying loads exceeding 300 tons.</li>
+                            <li><strong>Extendable Trailers:</strong> Ideal for wind turbine blades measuring up to 60 meters in length.</li>
+                            <li><strong>High-Horsepower Prime Movers:</strong> Volvo and Scania pullers designed for steep gradients and difficult terrain.</li>
+                        </ul>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">Targeting Key Sectors</h3>
+                        <p>With this bolstered capability, YM Logistics is targeting upcoming projects in the Thermal Power, Renewable Energy, and Metro Rail sectors. The partnership also includes a shared technical team for conducting feasibility studies and bridge-load analysis.</p>
+                        
+                        <p>"Moving a 200-ton transformer is an engineering feat, not just a transport job. This partnership ensures we have the hardware to match our planning software," stated the Project Head at YM Logistics.</p>
+                    </div>
+                `
+            },
+            'news3': {
+                title: 'Sustainability Initiative Launch',
+                date: 'Sep 22, 2025',
+                content: `
+                    <h1 class="text-3xl md:text-4xl font-bold text-brand-navy mb-6">Launching Our Green Logistics Roadmap: "YM Green 2030"</h1>
+                    
+                    <div class="relative h-96 rounded-2xl overflow-hidden mb-8 shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover" alt="Green Logistics">
+                    </div>
+
+                    <div class="prose prose-lg text-slate-600 max-w-none">
+                        <p class="lead text-xl font-medium text-brand-navy mb-6">Mumbai, September 22, 2025 — Sustainability is at the heart of our future growth. Today, YM Logistics is proud to unveil "YM Green 2030," a comprehensive roadmap committing to reducing our operational carbon footprint by 20% by the year 2030.</p>
+                        
+                        <p>Logistics accounts for a significant portion of global emissions. As a responsible stakeholder in the supply chain, we recognize our duty to mitigate this impact while delivering efficiency for our clients.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">Key Pillars of the Initiative</h3>
+                        <ul class="list-disc pl-6 space-y-4 mb-6">
+                            <li><strong>Paperless Operations:</strong> We are aggressively moving towards 100% digital documentation (e-DO, e-Bill of Lading) by 2026, saving tons of paper annually.</li>
+                            <li><strong>Route Optimization AI:</strong> Deploying advanced algorithms to plan delivery routes that minimize fuel consumption and idle time.</li>
+                            <li><strong>Electric First Mile:</strong> We are launching a pilot program introducing 50 electric delivery vans for our Mumbai intra-city network.</li>
+                            <li><strong>Carbon Reporting:</strong> Starting Q1 2026, all our major clients will receive quarterly "Carbon Reports" detailing the emissions associated with their shipments and options to offset them.</li>
+                        </ul>
+
+                        <p>This initiative aligns with India's national goal of achieving Net Zero and supports our clients who have their own ESG (Environmental, Social, and Governance) commitments.</p>
+                    </div>
+                `
+            },
+            'news4': {
+                title: '10,000 Shipments Milestone',
+                date: 'Aug 15, 2025',
+                content: `
+                    <h1 class="text-3xl md:text-4xl font-bold text-brand-navy mb-6">Celebrating Excellence: 10,000 Shipments Delivered Globally</h1>
+                    
+                    <div class="relative h-96 rounded-2xl overflow-hidden mb-8 shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1565514020175-8501a2365474?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover" alt="Celebration Team">
+                    </div>
+
+                    <div class="prose prose-lg text-slate-600 max-w-none">
+                        <p class="lead text-xl font-medium text-brand-navy mb-6">Mumbai, August 15, 2025 — We are thrilled to announce a major operational milestone: YM Logistics has successfully processed and delivered its 10,000th shipment since inception.</p>
+                        
+                        <p>This milestone is not just a number; it represents 10,000 promises kept. From small LCL parcels containing critical medical supplies to massive industrial machinery for power plants, every shipment has been handled with care, precision, and transparency.</p>
+
+                        <h3 class="text-2xl font-bold text-brand-navy mt-8 mb-4">A Journey of Growth</h3>
+                        <p>Starting as a boutique customs brokerage firm, YM Logistics has grown into a full-service freight forwarder. This journey has been fueled by our "Customer First" philosophy. </p>
+                        <p><strong>Key achievements along the way include:</strong></p>
+                        <ul class="list-disc pl-6 space-y-2 mb-6">
+                            <li>Expansion into 3 major Indian ports (Nhava Sheva, Mundra, Chennai).</li>
+                            <li>Development of a specialized "Project Cargo" division.</li>
+                            <li>Maintaining a customer retention rate of over 95%.</li>
+                        </ul>
+
+                        <div class="bg-slate-50 p-6 rounded-xl border-l-4 border-brand-gold my-8">
+                            <p class="font-bold text-brand-navy italic">"We thank our partners, customs officials, and most importantly, our customers for being part of this journey. This milestone motivates us to aim even higher. Here's to the next 100,000!" <br>— Management Team, YM Logistics</p>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('mobile-menu-btn');
+            if(btn) {
+                btn.addEventListener('click', window.toggleMobileMenu);
+            }
+
+            // Number Counter Animation
+            const counters = document.querySelectorAll('.counter');
+            let hasAnimated = false;
+
+            const animateCounters = () => {
+                // Logic to trigger animation when section is in view
+                const statsSection = document.querySelector('.counter');
+                if (!statsSection) return;
+                
+                const sectionPos = statsSection.getBoundingClientRect().top;
+                const screenPos = window.innerHeight / 1.3;
+
+                if (sectionPos < screenPos && !hasAnimated) {
+                    hasAnimated = true;
+                    counters.forEach(counter => {
+                        const target = +counter.getAttribute('data-target');
+                        const duration = 2000; // 2 seconds
+                        const increment = target / (duration / 20); // Calculate step size based on duration
+                        
+                        let count = 0;
+                        const updateCounter = () => {
+                            count += increment;
+                            if (count < target) {
+                                counter.innerText = Math.ceil(count);
+                                setTimeout(updateCounter, 20);
+                            } else {
+                                counter.innerText = target;
+                            }
+                        };
+                        updateCounter();
+                    });
+                }
+            };
+
+            window.addEventListener('scroll', animateCounters);
+
+            // Navbar Scroll Effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow-md');
+                    navbar.classList.replace('bg-white/95', 'bg-white/100');
+                } else {
+                    navbar.classList.remove('shadow-md');
+                    navbar.classList.replace('bg-white/100', 'bg-white/95');
+                }
+            });
+
+            // Scroll Reveal Animation
+            function reveal() {
+                var reveals = document.querySelectorAll(".reveal");
+                for (var i = 0; i < reveals.length; i++) {
+                    var windowHeight = window.innerHeight;
+                    var elementTop = reveals[i].getBoundingClientRect().top;
+                    var elementVisible = 150;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveals[i].classList.add("active");
+                    }
+                }
+            }
+            window.addEventListener("scroll", reveal);
+            reveal();
+        });
+    </script>
+</body>
+</html>
